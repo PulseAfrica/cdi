@@ -4,10 +4,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090D14">
+  <meta name="description" content="Cianney — Developer & Digital Creator. Je conçois des expériences numériques modernes et performantes.">
 
-  <meta name="description" content="CDI — Développeur web. Découvrez mes compétences, mes projets et mes services.">
+  <title>CDI — Cianney | Developer & Digital Creator</title>
 
-  <title>CDI — Développeur Web</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="css/style.css">
   <script src="js/script.js" defer></script>
@@ -15,144 +19,350 @@
 
 <body>
 
+  <!-- NAVIGATION -->
   <header class="header">
     <nav class="navbar container">
-      <a href="#home" class="logo">CDI<span>.</span></a>
 
-      <button class="menu-toggle" id="menuToggle"
-        aria-label="Ouvrir le menu" aria-expanded="false"
+      <a href="#home" class="logo" aria-label="CDI, accueil">
+        CDI<span>.</span>
+      </a>
+
+      <button class="menu-toggle"
+        id="menuToggle"
+        aria-label="Ouvrir le menu"
+        aria-expanded="false"
         aria-controls="navLinks">
-        ☰
+        <span></span>
+        <span></span>
+        <span></span>
       </button>
 
       <ul class="nav-links" id="navLinks">
         <li><a href="#home">Accueil</a></li>
         <li><a href="#about">À propos</a></li>
-        <li><a href="#skills">Compétences</a></li>
+        <li><a href="#expertise">Expertise</a></li>
         <li><a href="#projects">Projets</a></li>
-        <li><a href="#contact" class="nav-contact">Contact</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#contact" class="nav-contact">Contact ↗</a></li>
       </ul>
+
     </nav>
   </header>
 
   <main>
+
+    <!-- HERO -->
     <section class="hero container" id="home">
 
       <div class="hero-content reveal">
-        <span class="status">
-          <span class="status-dot"></span>
-          Disponible pour de nouveaux projets
-        </span>
+
+        <div class="availability">
+          <span class="availability-dot"></span>
+          Developer & Digital Creator
+        </div>
 
         <p class="eyebrow">BONJOUR, JE SUIS</p>
 
         <h1>
-          CDI<span class="accent">.</span><br>
-          Développeur<br>
-          <span class="outline">Web.</span>
+          Cianney<span class="accent">.</span>
+          <br>
+          <span class="outline">Developer</span>
+          <br>
+          & Digital Creator.
         </h1>
 
         <p class="hero-description">
-          Je conçois des expériences numériques modernes,
-          performantes et pensées pour les utilisateurs.
+          Je transforme les idées en expériences numériques.
+          Je conçois des interfaces modernes, des solutions
+          web performantes et des produits digitaux innovants.
         </p>
 
         <div class="hero-actions">
-          <a href="#projects" class="btn btn-primary">
-            Découvrir mes projets →
+          <a href="#projects" class="button button-primary">
+            Découvrir mes projets <span>↗</span>
           </a>
 
-          <a href="#contact" class="btn btn-secondary">
+          <a href="#contact" class="button button-outline">
             Me contacter
           </a>
         </div>
+
+        <div class="hero-footer">
+          <span>PERSONAL BRAND / CDI</span>
+          <span>DESIGN · DEVELOPMENT · INNOVATION</span>
+        </div>
+
       </div>
 
       <div class="hero-visual reveal">
+
         <div class="visual-card">
-          <span class="visual-label">CREATIVE DEVELOPER</span>
-          <div class="visual-symbol">&lt;/&gt;</div>
-          <span class="visual-bottom">DESIGN · CODE · INNOVATION</span>
+
+          <div class="visual-top">
+            <span>CDI — DIGITAL STUDIO</span>
+            <span>01 / 01</span>
+          </div>
+
+          <div class="visual-logo">
+            CDI<span>.</span>
+          </div>
+
+          <div class="visual-bottom">
+            <span>BUILDING DIGITAL EXPERIENCES</span>
+            <span>EST. 2026</span>
+          </div>
+
         </div>
-        <span class="floating-text">BUILD YOUR VISION.</span>
+
+        <div class="floating-label">
+          <span class="floating-dot"></span>
+          CREATIVITY MEETS TECHNOLOGY
+        </div>
+
       </div>
 
     </section>
 
-    <section class="about section container" id="about">
-      <p class="section-label">01 / À PROPOS</p>
-      <h2>Le code au service<br>de <span class="accent">la créativité.</span></h2>
-      <p class="section-description">
-        Je suis développeur web passionné par la création
-        de solutions numériques et d'interfaces modernes.
-        Mon ambition est de transformer les idées en
-        expériences digitales de qualité.
-      </p>
+    <!-- ABOUT -->
+    <section class="section container" id="about">
+
+      <div class="section-heading reveal">
+        <span class="section-number">01 / ABOUT ME</span>
+        <h2>Plus qu'un développeur,<br>
+          <span class="accent">un créateur de solutions.</span>
+        </h2>
+      </div>
+
+      <div class="about-grid">
+
+        <div class="about-text reveal">
+          <p>
+            Je suis Cianney, développeur informatique et
+            créateur numérique. Je m'intéresse à la conception
+            de solutions technologiques, au développement web
+            et aux expériences digitales modernes.
+          </p>
+
+          <p>
+            Ma vision est simple : combiner créativité,
+            technologie et performance pour transformer
+            des idées en projets concrets.
+          </p>
+
+          <a href="#contact" class="text-link">
+            Travaillons ensemble ↗
+          </a>
+        </div>
+
+        <div class="identity-card reveal">
+          <span class="identity-label">MY IDENTITY</span>
+          <div class="identity-logo">CDI<span>.</span></div>
+          <h3>Cianney</h3>
+          <p>Developer & Digital Creator</p>
+          <div class="identity-line"></div>
+          <span class="identity-quote">
+            BUILDING DIGITAL EXPERIENCES.
+          </span>
+        </div>
+
+      </div>
+
     </section>
 
-    <section class="section container" id="skills">
-      <p class="section-label">02 / COMPÉTENCES</p>
-      <h2>Mon univers <span class="accent">technique.</span></h2>
+    <!-- EXPERTISE -->
+    <section class="section container" id="expertise">
 
-      <div class="skills-grid">
-        <article class="skill-card">
-          <span>01</span>
+      <div class="section-heading reveal">
+        <span class="section-number">02 / EXPERTISE</span>
+        <h2>Technologies &<br>
+          <span class="accent">compétences.</span>
+        </h2>
+      </div>
+
+      <div class="expertise-grid">
+
+        <article class="expertise-card reveal">
+          <span class="card-index">01</span>
+          <div class="tech-icon">&lt;/&gt;</div>
           <h3>HTML5</h3>
-          <p>Structure et sémantique web.</p>
+          <p>Architecture et structure sémantique des interfaces web.</p>
+          <span class="card-category">WEB STRUCTURE</span>
         </article>
 
-        <article class="skill-card">
-          <span>02</span>
+        <article class="expertise-card reveal">
+          <span class="card-index">02</span>
+          <div class="tech-icon">{ }</div>
           <h3>CSS3</h3>
-          <p>Design, responsive et animations.</p>
+          <p>Design moderne, responsive, animations et interactions visuelles.</p>
+          <span class="card-category">WEB DESIGN</span>
         </article>
 
-        <article class="skill-card">
-          <span>03</span>
+        <article class="expertise-card reveal">
+          <span class="card-index">03</span>
+          <div class="tech-icon">JS</div>
           <h3>JavaScript</h3>
-          <p>Interactions et fonctionnalités dynamiques.</p>
+          <p>Logique applicative, interactions et fonctionnalités dynamiques.</p>
+          <span class="card-category">DEVELOPMENT</span>
         </article>
+
       </div>
+
     </section>
 
+    <!-- PROJECTS -->
     <section class="section container" id="projects">
-      <p class="section-label">03 / PORTFOLIO</p>
-      <h2>Projets <span class="accent">sélectionnés.</span></h2>
+
+      <div class="section-heading reveal">
+        <span class="section-number">03 / SELECTED WORK</span>
+        <h2>Projets &<br>
+          <span class="accent">réalisations.</span>
+        </h2>
+      </div>
 
       <div class="projects-grid">
-        <article class="project-card">
-          <div class="project-number">PROJECT_01</div>
-          <h3>Projet à venir</h3>
-          <p>Présentation de ta prochaine réalisation.</p>
-          <span>HTML · CSS · JavaScript</span>
+
+        <article class="project-card reveal">
+          <div class="project-preview preview-one">
+            <span>PROJECT 01</span>
+            <div class="preview-symbol">CDI.</div>
+            <span>WEB EXPERIENCE</span>
+          </div>
+
+          <div class="project-info">
+            <div>
+              <h3>Web Experience</h3>
+              <p>Interface web moderne et responsive.</p>
+            </div>
+            <span class="project-arrow">↗</span>
+          </div>
+
+          <span class="project-stack">HTML · CSS · JAVASCRIPT</span>
         </article>
 
-        <article class="project-card">
-          <div class="project-number">PROJECT_02</div>
-          <h3>Projet à venir</h3>
-          <p>Une autre expérience numérique.</p>
-          <span>WEB DESIGN · DEVELOPMENT</span>
+        <article class="project-card reveal">
+          <div class="project-preview preview-two">
+            <span>PROJECT 02</span>
+            <div class="preview-symbol">01</div>
+            <span>DIGITAL SOLUTION</span>
+          </div>
+
+          <div class="project-info">
+            <div>
+              <h3>Digital Solutions</h3>
+              <p>Conception de solutions numériques.</p>
+            </div>
+            <span class="project-arrow">↗</span>
+          </div>
+
+          <span class="project-stack">DESIGN · DEVELOPMENT</span>
         </article>
+
       </div>
+
+      <p class="project-note">
+        Ces projets sont des emplacements de démonstration.
+        Ils seront remplacés par tes réalisations réelles.
+      </p>
+
     </section>
 
-    <section class="contact section container" id="contact">
-      <p class="section-label">04 / CONTACT</p>
-      <h2>Un projet en tête ?<br>
-        <span class="accent">Parlons-en.</span>
-      </h2>
-      <a href="mailto:tonemail@example.com" class="btn btn-primary">
-        Envoyer un message →
-      </a>
+    <!-- SERVICES -->
+    <section class="section container" id="services">
+
+      <div class="section-heading reveal">
+        <span class="section-number">04 / WHAT I DO</span>
+        <h2>Ce que je peux<br>
+          <span class="accent">apporter.</span>
+        </h2>
+      </div>
+
+      <div class="services-list">
+
+        <article class="service-item reveal">
+          <span class="service-number">01</span>
+          <div>
+            <h3>Développement web</h3>
+            <p>Création de sites web modernes et performants.</p>
+          </div>
+          <span class="service-arrow">↗</span>
+        </article>
+
+        <article class="service-item reveal">
+          <span class="service-number">02</span>
+          <div>
+            <h3>Design d'interfaces</h3>
+            <p>Expériences visuelles intuitives et élégantes.</p>
+          </div>
+          <span class="service-arrow">↗</span>
+        </article>
+
+        <article class="service-item reveal">
+          <span class="service-number">03</span>
+          <div>
+            <h3>Solutions numériques</h3>
+            <p>Conception de produits et outils digitaux.</p>
+          </div>
+          <span class="service-arrow">↗</span>
+        </article>
+
+      </div>
+
     </section>
+
+    <!-- CONTACT -->
+    <section class="section contact container" id="contact">
+
+      <div class="contact-content reveal">
+
+        <span class="section-number">05 / CONTACT</span>
+
+        <h2>
+          Une idée à concrétiser ?
+          <br>
+          <span class="accent">Créons quelque chose.</span>
+        </h2>
+
+        <p>
+          Discutons de ton projet, d'une collaboration
+          ou d'une opportunité professionnelle.
+        </p>
+
+        <a href="mailto:tonemail@example.com"
+          class="button button-primary">
+          Démarrer une conversation ↗
+        </a>
+
+      </div>
+
+    </section>
+
   </main>
 
+  <!-- FOOTER -->
   <footer class="footer">
-    <div class="container footer-content">
-      <a href="#home" class="logo">CDI<span>.</span></a>
-      <p>© <span id="year"></span> CDI. Tous droits réservés.</p>
-      <a href="#home">Retour en haut ↑</a>
+
+    <div class="container footer-main">
+
+      <a href="#home" class="logo">
+        CDI<span>.</span>
+      </a>
+
+      <p>
+        © <span id="year"></span> Cianney.
+        Tous droits réservés.
+      </p>
+
+      <a href="#home" class="back-top">
+        Retour en haut ↑
+      </a>
+
     </div>
+
+    <div class="container footer-bottom">
+      <span>CIANNEY — DEVELOPER & DIGITAL CREATOR</span>
+      <span>BUILDING DIGITAL EXPERIENCES.</span>
+    </div>
+
   </footer>
 
 </body>

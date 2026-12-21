@@ -1,196 +1,95 @@
 
-"use strict";
+const sidebar = document.getElementById("sidebar");
+const menuButton = document.getElementById("menuButton");
+const closeSidebar = document.getElementById("closeSidebar");
+const overlay = document.getElementById("overlay");
+const newChat = document.getElementById("newChat");
 
-/* =====================================
-   CDI — CIANNEY DEVELOPER
-   MAIN JAVASCRIPT
-===================================== */
+const navLinks = document.querySelectorAll(".nav-link");
+const sections = document.querySelectorAll("main section[id]");
 
-
-/* 1. MOBILE NAVIGATION */
-
-const menuToggle = document.getElementById("menuToggle");
-const navLinks = document.getElementById("navLinks");
-
-function closeMenu() {
-  navLinks.classList.remove("active");
-  menuToggle.classList.remove("active");
-
-  menuToggle.setAttribute("aria-expanded", "false");
-  menuToggle.setAttribute("aria-label", "Ouvrir le menu");
+// Ouvrir le menu mobile
+function openMenu() {
+  sidebar.classList.add("open");
+  overlay.classList.add("show");
+  document.body.style.overflow = "hidden";
 }
 
-menuToggle.addEventListener("click", () => {
+// Fermer le menu mobile
+function closeMenu() {
+  sidebar.classList.remove("open");
+  overlay.classList.remove("show");
+  document.body.style.overflow = "";
+}
 
-  const isOpen = navLinks.classList.toggle("active");
+menuButton.addEventListener("click", openMenu);
+closeSidebar.addEventListener("click", closeMenu);
+overlay.addEventListener("click", closeMenu);
 
-  menuToggle.classList.toggle("active", isOpen);
-
-  menuToggle.setAttribute(
-    "aria-expanded",
-    String(isOpen)
-  );
-
-  menuToggle.setAttribute(
-    "aria-label",
-    isOpen ? "Fermer le menu" : "Ouvrir le menu"
-  );
-
+// Fermer le menu après navigation
+navLinks.forEach(link => {
+  link.addEventListener("click", closeMenu);
 });
 
+// Navigation active selon la section visible
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      navLinks.forEach(link => {
+        link.classList.remove("active");
 
-/* 2. CLOSE MENU AFTER CLICK */
+        if (link.getAttribute("href") === `#${entry.target.id}`) {
+          link.classList.add("active");
+        }
+      });
+    }
+  });
+}, {
+  rootMargin: "-25% 0px -60% 0px"
+});
 
-navLinks.querySelectorAll("a").forEach(link => {
+sections.forEach(section => observer.observe(section));
 
-  link.addEventListener("click", () => {
-    closeMenu();
+// Bouton nouveau départ
+newChat.addEventListener("click", () => {
+  closeMenu();
+
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth"
   });
 
+  history.replaceState(null, "", "#home");
 });
 
+// Année automatique
+document.getElementById("year").textContent =
+  new Date().getFullYear();
 
-/* 3. CLOSE MENU WITH ESCAPE */
+// Animation d'apparition
+const revealElements = document.querySelectorAll(
+  ".section-heading, .about-card, .skill-card, .project-card, .service-item"
+);
 
+const revealObserver = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add("revealed");
+      revealObserver.unobserve(entry.target);
+    }
+  });
+}, {
+  threshold: 0.12
+});
+
+revealElements.forEach(element => {
+  element.classList.add("reveal");
+  revealObserver.observe(element);
+});
+
+// Fermer le menu avec la touche Escape
 document.addEventListener("keydown", event => {
-
   if (event.key === "Escape") {
     closeMenu();
   }
-
 });
-
-
-/* 4. AUTOMATIC COPYRIGHT YEAR */
-
-const yearElement = document.getElementById("year");
-
-if (yearElement) {
-  yearElement.textContent = new Date().getFullYear();
-}
-
-
-/* 5. SCROLL REVEAL ANIMATIONS */
-
-const revealElements = document.querySelectorAll(".reveal");
-
-const prefersReducedMotion = window.matchMedia(
-  "(prefers-reduced-motion: reduce)"
-).matches;
-
-if (
-  "IntersectionObserver" in window &&
-  !prefersReducedMotion
-) {
-
-  const revealObserver = new IntersectionObserver(
-
-    (entries, observer) => {
-
-      entries.forEach(entry => {
-
-        if (entry.isIntersecting) {
-
-          entry.target.classList.add("visible");
-
-          observer.unobserve(entry.target);
-
-        }
-
-      });
-
-    },
-
-    {
-      threshold: 0.12,
-      rootMargin: "0px 0px -30px 0px"
-    }
-
-  );
-
-  revealElements.forEach(element => {
-    revealObserver.observe(element);
-  });
-
-} else {
-
-  revealElements.forEach(element => {
-    element.classList.add("visible");
-  });
-
-}
-
-
-/* 6. ACTIVE NAVIGATION ON SCROLL */
-
-const sections = document.querySelectorAll("main section[id]");
-
-const navigationLinks = document.querySelectorAll(
-  ".nav-links a[href^='#']"
-);
-
-if ("IntersectionObserver" in window) {
-
-  const sectionObserver = new IntersectionObserver(
-
-    entries => {
-
-      entries.forEach(entry => {
-
-        if (entry.isIntersecting) {
-
-          const currentId = entry.target.id;
-
-          navigationLinks.forEach(link => {
-
-            const isActive =
-              link.getAttribute("href") === `#${currentId}`;
-
-            if (isActive) {
-              link.classList.add("active");
-            } else {
-              link.classList.remove("active");
-            }
-
-          });
-
-        }
-
-      });
-
-    },
-
-    {
-      rootMargin: "-25% 0px -65% 0px"
-    }
-
-  );
-
-  sections.forEach(section => {
-    sectionObserver.observe(section);
-  });
-
-}
-
-
-/* 7. RESPONSIVE MENU SAFETY */
-
-window.addEventListener("resize", () => {
-
-  if (window.innerWidth > 900) {
-    closeMenu();
-  }
-
-});
-
-
-/* 8. CONSOLE BRANDING */
-
-console.log(
-  "%c CDI — Cianney ",
-  "background:#7DA8E8;color:#090D14;font-size:18px;font-weight:bold;padding:10px;"
-);
-
-console.log(
-  "Developer & Digital Creator | Building digital experiences."
-);

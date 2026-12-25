@@ -5,41 +5,54 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <meta name="description" content="CDI — Cianney, Developer & Digital Creator. Une vision d'un nouvel écosystème technologique pour les développeurs.">
-  <meta name="theme-color" content="#101318">
-
   <title>CDI — Cianney | Developer & Digital Creator</title>
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <meta name="description" content="CDI — Cianney, Developer & Digital Creator. Une vision moderne du développement logiciel réunissant code, backend, cloud, collaboration et intelligence artificielle.">
 
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <meta name="keywords" content="CDI, Cianney, Developer, Digital Creator, développement web, programmation, technologie, intelligence artificielle">
+
+  <meta name="author" content="Cianney">
+  <meta name="theme-color" content="#101318">
+
+  <meta property="og:title" content="CDI — Cianney | Developer & Digital Creator">
+  <meta property="og:description" content="Everything developers need. One platform.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://pulseafrica.github.io/cdi/">
+
+  <link rel="canonical" href="https://pulseafrica.github.io/cdi/">
+  <link rel="icon" type="image/png" href="favicon.png">
 
   <link rel="stylesheet" href="css/style.css">
+
+  <script src="js/script.js" defer></script>
 </head>
 
 <body>
 
   <!-- HEADER -->
+  <header class="header" id="top">
 
-  <header class="header">
     <div class="container nav-container">
 
-      <a href="#home" class="logo">
-        <span class="logo-icon">C</span>
+      <a href="#home" class="logo" aria-label="CDI Accueil">
+        <span class="logo-mark">C</span>
         <span>CDI<span class="logo-dot">.</span></span>
       </a>
 
-      <button class="menu-toggle" id="menuToggle"
+      <button
+        class="menu-toggle"
+        id="menu-toggle"
         aria-label="Ouvrir le menu"
         aria-expanded="false"
-        aria-controls="navMenu">
+        aria-controls="nav-menu"
+      >
         <span></span>
         <span></span>
         <span></span>
       </button>
 
-      <nav class="nav-menu" id="navMenu">
+      <nav class="nav-menu" id="nav-menu">
+
         <a href="#home" class="nav-link active">Accueil</a>
         <a href="#vision" class="nav-link">Vision</a>
         <a href="#features" class="nav-link">Fonctionnalités</a>
@@ -47,17 +60,29 @@
         <a href="#roadmap" class="nav-link">Roadmap</a>
         <a href="#founder" class="nav-link">Fondateur</a>
         <a href="#contact" class="nav-link">Contact</a>
+
+        <button
+          class="theme-toggle"
+          id="theme-toggle"
+          type="button"
+          aria-label="Changer le thème"
+        >
+          ◐
+        </button>
+
       </nav>
 
     </div>
+
   </header>
+
 
   <main>
 
-    <!-- HERO -->
-
+    <!-- HERO / ACCUEIL -->
     <section class="hero section" id="home">
-      <div class="container hero-grid">
+
+      <div class="container hero-container">
 
         <div class="hero-content reveal">
 
@@ -72,124 +97,124 @@
 
           <p class="hero-description">
             Une nouvelle vision du développement logiciel :
-            réunir le code, le backend, le cloud,
-            la collaboration et l'intelligence artificielle
-            dans un seul écosystème.
+            réunir le code, le backend, le cloud, la collaboration
+            et l'intelligence artificielle dans un seul écosystème.
           </p>
 
-          <div class="hero-buttons">
+          <div class="hero-actions">
 
             <a href="#vision" class="btn btn-primary">
-              Découvrir la vision <span>→</span>
+              Découvrir la vision
+              <span>→</span>
             </a>
 
-            <a href="#contact" class="btn btn-outline">
+            <a href="#contact" class="btn btn-secondary">
               Me contacter
             </a>
 
           </div>
 
-          <div class="hero-note">
+          <div class="hero-status">
             <span class="status-dot"></span>
             Une vision en cours de construction
           </div>
 
         </div>
 
-        <!-- DEVELOPER EDITOR -->
 
-        <div class="editor-window reveal">
+        <!-- CODE CARD -->
+        <div class="hero-visual reveal">
 
-          <div class="editor-header">
+          <div class="code-card">
 
-            <div class="window-dots">
-              <span></span>
-              <span></span>
-              <span></span>
+            <div class="code-header">
+
+              <div class="window-controls">
+                <span></span>
+                <span></span>
+                <span></span>
+              </div>
+
+              <span class="code-filename">
+                developer-platform.js
+              </span>
+
+              <span class="code-menu">•••</span>
+
             </div>
 
-            <span class="editor-title">
-              developer-platform.js
-            </span>
+            <div class="code-content">
 
-          </div>
+              <div class="code-line">
+                <span class="line-number">01</span>
+                <span><span class="code-purple">const</span> platform = {</span>
+              </div>
 
-          <div class="editor-body">
+              <div class="code-line">
+                <span class="line-number">02</span>
+                <span>&nbsp;&nbsp;code: <span class="code-green">true</span>,</span>
+              </div>
 
-            <div class="code-line">
-              <span class="line-number">01</span>
-              <span class="code-purple">const</span>
-              <span class="code-blue"> platform</span> =
-              <span class="code-yellow">{</span>
+              <div class="code-line">
+                <span class="line-number">03</span>
+                <span>&nbsp;&nbsp;backend: <span class="code-green">true</span>,</span>
+              </div>
+
+              <div class="code-line">
+                <span class="line-number">04</span>
+                <span>&nbsp;&nbsp;cloud: <span class="code-green">true</span>,</span>
+              </div>
+
+              <div class="code-line">
+                <span class="line-number">05</span>
+                <span>&nbsp;&nbsp;collaboration: <span class="code-green">true</span>,</span>
+              </div>
+
+              <div class="code-line">
+                <span class="line-number">06</span>
+                <span>&nbsp;&nbsp;artificialIntelligence: <span class="code-green">true</span></span>
+              </div>
+
+              <div class="code-line">
+                <span class="line-number">07</span>
+                <span>};</span>
+              </div>
+
+              <div class="code-line">
+                <span class="line-number">08</span>
+                <span><span class="code-purple">console</span>.log(</span>
+              </div>
+
+              <div class="code-line">
+                <span class="line-number">09</span>
+                <span>&nbsp;&nbsp;<span class="code-yellow">"The future starts here."</span></span>
+              </div>
+
+              <div class="code-line">
+                <span class="line-number">10</span>
+                <span>);</span>
+              </div>
+
             </div>
 
-            <div class="code-line indent">
-              <span class="line-number">02</span>
-              <span class="code-blue">code</span>:
-              <span class="code-green">true</span>,
+            <div class="code-footer">
+              <span>● JavaScript</span>
+              <span>UTF-8</span>
+              <span>CDI Studio</span>
             </div>
 
-            <div class="code-line indent">
-              <span class="line-number">03</span>
-              <span class="code-blue">backend</span>:
-              <span class="code-green">true</span>,
-            </div>
-
-            <div class="code-line indent">
-              <span class="line-number">04</span>
-              <span class="code-blue">cloud</span>:
-              <span class="code-green">true</span>,
-            </div>
-
-            <div class="code-line indent">
-              <span class="line-number">05</span>
-              <span class="code-blue">collaboration</span>:
-              <span class="code-green">true</span>,
-            </div>
-
-            <div class="code-line indent">
-              <span class="line-number">06</span>
-              <span class="code-blue">artificialIntelligence</span>:
-              <span class="code-green">true</span>
-            </div>
-
-            <div class="code-line">
-              <span class="line-number">07</span>
-              <span class="code-yellow">}</span>;
-            </div>
-
-            <div class="code-line space-top">
-              <span class="line-number">08</span>
-              <span class="code-purple">console</span>.
-              <span class="code-blue">log</span>(
-            </div>
-
-            <div class="code-line indent">
-              <span class="line-number">09</span>
-              <span class="code-orange">"The future starts here."</span>
-            </div>
-
-            <div class="code-line">
-              <span class="line-number">10</span>
-              );
-            </div>
-
-          </div>
-
-          <div class="editor-footer">
-            <span>● JavaScript</span>
-            <span>UTF-8</span>
-            <span>CDI Studio</span>
           </div>
 
         </div>
 
       </div>
+
     </section>
 
-    <!-- VISION -->
 
-    <section class="section vision" id="vision">
+    <!-- VISION -->
+    <section class="section vision-section" id="vision">
+
       <div class="container">
 
         <div class="section-heading reveal">
@@ -202,50 +227,66 @@
           </h2>
 
           <p>
-            Notre ambition est de simplifier le travail
-            des développeurs en réunissant les outils
-            essentiels dans un environnement cohérent.
+            Notre ambition est de simplifier le travail des développeurs
+            en réunissant les outils essentiels dans un environnement cohérent.
           </p>
 
         </div>
 
+
         <div class="vision-grid">
 
           <article class="vision-card reveal">
-            <div class="card-icon">⌨</div>
+
+            <div class="vision-icon">⌨</div>
+
             <h3>Créer</h3>
+
             <p>
-              Écrire, modifier et organiser du code
-              dans un environnement de développement moderne.
+              Écrire, modifier et organiser du code dans un
+              environnement de développement moderne.
             </p>
+
           </article>
 
+
           <article class="vision-card reveal">
-            <div class="card-icon">⌘</div>
+
+            <div class="vision-icon">⌘</div>
+
             <h3>Connecter</h3>
+
             <p>
               Relier les applications, les bases de données
               et les services nécessaires aux projets.
             </p>
+
           </article>
 
+
           <article class="vision-card reveal">
-            <div class="card-icon">↗</div>
+
+            <div class="vision-icon">↗</div>
+
             <h3>Déployer</h3>
+
             <p>
-              Préparer, publier et faire évoluer
-              les applications sur le cloud.
+              Préparer, publier et faire évoluer les applications
+              sur le cloud.
             </p>
+
           </article>
 
         </div>
 
       </div>
+
     </section>
 
-    <!-- FEATURES -->
 
-    <section class="section features" id="features">
+    <!-- FEATURES -->
+    <section class="section features-section" id="features">
+
       <div class="container">
 
         <div class="section-heading reveal">
@@ -258,186 +299,221 @@
           </h2>
 
           <p>
-            Six grands piliers pour imaginer
-            une plateforme de développement complète.
+            Six grands piliers pour imaginer une plateforme
+            de développement complète.
           </p>
 
         </div>
 
+
         <div class="features-grid">
 
           <article class="feature-card reveal">
+
             <div class="feature-icon">⌨</div>
+
             <h3>Code Studio</h3>
+
             <p>
-              Un éditeur de code intelligent,
-              avec une expérience de développement
-              directement dans le navigateur.
+              Un éditeur de code intelligent, avec une expérience
+              de développement directement dans le navigateur.
             </p>
-            <span class="feature-tag">IDE & Editor</span>
+
+            <span class="feature-label">IDE & Editor</span>
+
           </article>
 
+
           <article class="feature-card reveal">
+
             <div class="feature-icon">◈</div>
+
             <h3>Backend & Database</h3>
+
             <p>
-              Une infrastructure pour gérer
-              les bases de données, les API,
-              l'authentification et les utilisateurs.
+              Une infrastructure pour gérer les bases de données,
+              les API, l'authentification et les utilisateurs.
             </p>
-            <span class="feature-tag">Backend</span>
+
+            <span class="feature-label">Backend</span>
+
           </article>
 
+
           <article class="feature-card reveal">
+
             <div class="feature-icon">☁</div>
+
             <h3>Cloud & Deploy</h3>
+
             <p>
-              Des outils pour héberger,
-              déployer et gérer les applications
-              sur une infrastructure cloud.
+              Des outils pour héberger, déployer et gérer
+              les applications sur une infrastructure cloud.
             </p>
-            <span class="feature-tag">Cloud Hosting</span>
+
+            <span class="feature-label">Cloud Hosting</span>
+
           </article>
 
+
           <article class="feature-card reveal">
+
             <div class="feature-icon">⑂</div>
+
             <h3>Git & Collaboration</h3>
+
             <p>
-              Un espace pour gérer les versions,
-              collaborer en équipe et suivre
-              les évolutions du code.
+              Un espace pour gérer les versions, collaborer
+              en équipe et suivre les évolutions du code.
             </p>
-            <span class="feature-tag">Version Control</span>
+
+            <span class="feature-label">Version Control</span>
+
           </article>
 
+
           <article class="feature-card reveal">
+
             <div class="feature-icon">✧</div>
+
             <h3>AI Developer</h3>
+
             <p>
-              Une intelligence artificielle
-              pour assister les développeurs
-              dans la création et la compréhension du code.
+              Une intelligence artificielle pour assister
+              les développeurs dans la création et la compréhension du code.
             </p>
-            <span class="feature-tag">AI Assistant</span>
+
+            <span class="feature-label">AI Assistant</span>
+
           </article>
 
+
           <article class="feature-card reveal">
+
             <div class="feature-icon">▣</div>
+
             <h3>Live Preview</h3>
+
             <p>
-              Visualiser les changements,
-              tester les interfaces et suivre
-              les résultats en temps réel.
+              Visualiser les changements, tester les interfaces
+              et suivre les résultats en temps réel.
             </p>
-            <span class="feature-tag">Live Development</span>
+
+            <span class="feature-label">Live Development</span>
+
           </article>
 
         </div>
+
       </div>
+
     </section>
 
-    <!-- DEVELOPER ECOSYSTEM -->
 
-    <section class="section developer-toolbox" id="ecosystem">
-      <div class="container toolbox-container">
+    <!-- ECOSYSTEM -->
+    <section class="section ecosystem-section" id="ecosystem">
+
+      <div class="container">
 
         <div class="section-heading reveal">
 
           <span class="eyebrow">DEVELOPER ECOSYSTEM</span>
 
           <h2>
-            La boîte à outils de nos
-            <span>développeurs.</span>
+            La boîte à outils
+            <span>de nos développeurs.</span>
           </h2>
 
           <p>
-            Un écosystème inspiré des technologies,
-            outils et services qui font avancer
-            le monde du développement.
+            Un écosystème inspiré des technologies, outils et services
+            qui font avancer le monde du développement.
           </p>
 
         </div>
 
-        <div class="tools-grid">
 
-          <div class="tool-item reveal">
-            <img src="https://cdn.simpleicons.org/rubyonrails/CC0000" alt="Ruby on Rails" loading="lazy">
-            <span>Rails</span>
+        <div class="ecosystem-grid">
+
+          <div class="technology-card reveal">
+            <span class="technology-symbol">R</span>
+            <span>Ruby on Rails</span>
           </div>
 
-          <div class="tool-item reveal">
-            <img src="https://cdn.simpleicons.org/figma/F24E1E" alt="Figma" loading="lazy">
+          <div class="technology-card reveal">
+            <span class="technology-symbol">F</span>
             <span>Figma</span>
           </div>
 
-          <div class="tool-item reveal">
-            <img src="https://cdn.simpleicons.org/docker/2496ED" alt="Docker" loading="lazy">
+          <div class="technology-card reveal">
+            <span class="technology-symbol">D</span>
             <span>Docker</span>
           </div>
 
-          <div class="tool-item reveal">
-            <img src="https://cdn.simpleicons.org/flutter/02569B" alt="Flutter" loading="lazy">
+          <div class="technology-card reveal">
+            <span class="technology-symbol">F</span>
             <span>Flutter</span>
           </div>
 
-          <div class="tool-item reveal">
-            <img src="https://cdn.simpleicons.org/github/FFFFFF" alt="GitHub" loading="lazy">
+          <div class="technology-card reveal">
+            <span class="technology-symbol">G</span>
             <span>GitHub</span>
           </div>
 
-          <div class="tool-item reveal">
-            <img src="https://cdn.simpleicons.org/googleanalytics/E37400" alt="Google Analytics" loading="lazy">
+          <div class="technology-card reveal">
+            <span class="technology-symbol">A</span>
             <span>Google Analytics</span>
           </div>
 
-          <div class="tool-item reveal">
-            <img src="https://cdn.simpleicons.org/gitlab/FC6D26" alt="GitLab" loading="lazy">
+          <div class="technology-card reveal">
+            <span class="technology-symbol">G</span>
             <span>GitLab</span>
           </div>
 
-          <div class="tool-item reveal">
-            <img src="https://cdn.simpleicons.org/googlesearchconsole/458CF5" alt="Google Search Console" loading="lazy">
+          <div class="technology-card reveal">
+            <span class="technology-symbol">S</span>
             <span>Search Console</span>
           </div>
 
-          <div class="tool-item reveal">
-            <img src="https://cdn.simpleicons.org/redmine/B32024" alt="Redmine" loading="lazy">
+          <div class="technology-card reveal">
+            <span class="technology-symbol">R</span>
             <span>Redmine</span>
           </div>
 
-          <div class="tool-item reveal">
-            <img src="https://cdn.simpleicons.org/visualstudiocode/007ACC" alt="Visual Studio Code" loading="lazy">
+          <div class="technology-card reveal">
+            <span class="technology-symbol">V</span>
             <span>VS Code</span>
           </div>
 
-          <div class="tool-item reveal">
-            <img src="https://cdn.simpleicons.org/webstorm/FFFFFF" alt="WebStorm" loading="lazy">
+          <div class="technology-card reveal">
+            <span class="technology-symbol">W</span>
             <span>WebStorm</span>
           </div>
 
-          <div class="tool-item reveal">
-            <img src="https://cdn.simpleicons.org/nestjs/E0234E" alt="NestJS" loading="lazy">
+          <div class="technology-card reveal">
+            <span class="technology-symbol">N</span>
             <span>NestJS</span>
           </div>
 
-          <div class="tool-item reveal">
-            <img src="https://cdn.simpleicons.org/react/61DAFB" alt="React" loading="lazy">
+          <div class="technology-card reveal">
+            <span class="technology-symbol">⚛</span>
             <span>React</span>
           </div>
 
         </div>
 
-        <p class="toolbox-note">
+        <p class="ecosystem-note">
           Technologies présentées à titre d'inspiration
           pour l'écosystème envisagé.
         </p>
 
       </div>
+
     </section>
 
-    <!-- ROADMAP -->
 
-    <section class="section roadmap" id="roadmap">
+    <!-- ROADMAP -->
+    <section class="section roadmap-section" id="roadmap">
+
       <div class="container">
 
         <div class="section-heading reveal">
@@ -450,73 +526,108 @@
           </h2>
 
           <p>
-            Construire progressivement un environnement
-            technologique utile aux développeurs du monde entier.
+            Construire progressivement un environnement technologique
+            utile aux développeurs du monde entier.
           </p>
 
         </div>
 
+
         <div class="roadmap-list">
 
           <article class="roadmap-item reveal">
+
             <div class="roadmap-number">01</div>
-            <div>
-              <span class="roadmap-status">PHASE 01</span>
+
+            <div class="roadmap-content">
+
+              <span class="roadmap-phase">PHASE 01</span>
+
               <h3>Recherche & Architecture</h3>
+
               <p>
-                Étudier les technologies, définir
-                l'architecture et préparer les fondations.
+                Étudier les technologies, définir l'architecture
+                et préparer les fondations.
               </p>
+
             </div>
+
           </article>
 
+
           <article class="roadmap-item reveal">
+
             <div class="roadmap-number">02</div>
-            <div>
-              <span class="roadmap-status">PHASE 02</span>
+
+            <div class="roadmap-content">
+
+              <span class="roadmap-phase">PHASE 02</span>
+
               <h3>Développement du Studio</h3>
+
               <p>
                 Concevoir l'expérience de développement
                 et les premiers outils de création.
               </p>
+
             </div>
+
           </article>
 
+
           <article class="roadmap-item reveal">
+
             <div class="roadmap-number">03</div>
-            <div>
-              <span class="roadmap-status">PHASE 03</span>
+
+            <div class="roadmap-content">
+
+              <span class="roadmap-phase">PHASE 03</span>
+
               <h3>Infrastructure & Services</h3>
+
               <p>
                 Préparer les services backend,
                 les bases de données et le cloud.
               </p>
+
             </div>
+
           </article>
 
+
           <article class="roadmap-item reveal">
+
             <div class="roadmap-number">04</div>
-            <div>
-              <span class="roadmap-status">PHASE 04</span>
+
+            <div class="roadmap-content">
+
+              <span class="roadmap-phase">PHASE 04</span>
+
               <h3>Écosystème & Lancement</h3>
+
               <p>
                 Construire les outils collaboratifs,
                 intégrer l'assistance IA et préparer
                 une première version publique.
               </p>
+
             </div>
+
           </article>
 
         </div>
+
       </div>
+
     </section>
 
-    <!-- FOUNDER WITH REAL PHOTO -->
 
-    <section class="section founder" id="founder">
-      <div class="container founder-grid">
+    <!-- FOUNDER -->
+    <section class="section founder-section" id="founder">
 
-        <div class="founder-visual reveal">
+      <div class="container founder-container">
+
+        <div class="founder-image reveal">
 
           <img
             src="images/cianney.jpg"
@@ -525,7 +636,12 @@
             loading="lazy"
           >
 
+          <div class="founder-image-caption">
+            CDI — Cianney
+          </div>
+
         </div>
+
 
         <div class="founder-content reveal">
 
@@ -538,135 +654,243 @@
 
           <p>
             Je suis Cianney, développeur et créateur digital.
-            Je m'intéresse à la programmation,
-            aux technologies et à la création
-            de solutions numériques.
+            Je m'intéresse à la programmation, aux technologies
+            et à la création de solutions numériques.
           </p>
 
           <p>
-            CDI représente mon identité personnelle
-            et ma démarche de création.
-            Mon ambition est de développer progressivement
-            des projets technologiques qui peuvent
-            avoir un impact à l'échelle internationale.
+            CDI représente mon identité personnelle et ma démarche
+            de création. Mon ambition est de développer progressivement
+            des projets technologiques qui peuvent avoir un impact
+            à l'échelle internationale.
           </p>
 
-          <a href="#contact" class="btn btn-primary">
-            Entrer en contact <span>→</span>
+          <a href="#contact" class="text-link">
+            Entrer en contact →
           </a>
 
         </div>
 
       </div>
+
     </section>
 
-   
-<!-- CONTACT -->
 
-<section class="section contact" id="contact">
-  <div class="container contact-container reveal">
+    <!-- CONTACT -->
+    <section class="section contact-section" id="contact">
 
-    <span class="eyebrow">LET'S CONNECT</span>
+      <div class="container">
 
-    <h2>
-      Une idée ?
-      <span>Construisons ensemble.</span>
-    </h2>
+        <div class="section-heading reveal">
 
-    <p>
-      Pour une collaboration, une question
-      ou une opportunité, prenons contact.
-    </p>
+          <span class="eyebrow">LET'S CONNECT</span>
 
-    <form id="contactForm" class="contact-form">
+          <h2>
+            Une idée ?
+            <span>Construisons ensemble.</span>
+          </h2>
 
-      <div class="form-group">
-        <label for="contactName">Nom complet</label>
-        <input
-          type="text"
-          id="contactName"
-          name="name"
-          placeholder="Votre nom"
-          required
-          minlength="2"
-        >
+          <p>
+            Pour une collaboration, une question ou une opportunité,
+            prenons contact.
+          </p>
+
+        </div>
+
+
+        <div class="contact-container">
+
+          <form class="contact-form reveal" id="contact-form">
+
+            <div class="form-group">
+
+              <label for="name">Nom complet</label>
+
+              <input
+                type="text"
+                id="name"
+                name="name"
+                placeholder="Votre nom"
+                required
+              >
+
+            </div>
+
+
+            <div class="form-group">
+
+              <label for="email">Adresse e-mail</label>
+
+              <input
+                type="email"
+                id="email"
+                name="email"
+                placeholder="exemple@email.com"
+                required
+              >
+
+            </div>
+
+
+            <div class="form-group">
+
+              <label for="subject">Sujet</label>
+
+              <input
+                type="text"
+                id="subject"
+                name="subject"
+                placeholder="Objet de votre message"
+                required
+              >
+
+            </div>
+
+
+            <div class="form-group">
+
+              <label for="message">Votre message</label>
+
+              <textarea
+                id="message"
+                name="message"
+                rows="6"
+                placeholder="Écrivez votre message ici..."
+                required
+              ></textarea>
+
+            </div>
+
+
+            <button type="submit" class="btn btn-primary">
+              M'envoyer un message →
+            </button>
+
+            <p class="form-note">
+              Votre application de messagerie sera ouverte
+              pour envoyer votre message.
+            </p>
+
+          </form>
+
+
+          <div class="contact-info reveal">
+
+            <div class="contact-info-card">
+
+              <span class="contact-info-icon">✉</span>
+
+              <div>
+                <h3>Email professionnel</h3>
+
+                <a href="mailto:cianney.dev@gmail.com">
+                  cianney.dev@gmail.com
+                </a>
+              </div>
+
+            </div>
+
+
+            <div class="contact-info-card">
+
+              <span class="contact-info-icon">⌘</span>
+
+              <div>
+                <h3>Identité</h3>
+
+                <p>CDI — Cianney</p>
+              </div>
+
+            </div>
+
+
+            <div class="contact-info-card">
+
+              <span class="contact-info-icon">✧</span>
+
+              <div>
+                <h3>Activité</h3>
+
+                <p>Developer & Digital Creator</p>
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
       </div>
 
-      <div class="form-group">
-        <label for="contactEmail">Adresse e-mail</label>
-        <input
-          type="email"
-          id="contactEmail"
-          name="email"
-          placeholder="exemple@email.com"
-          required
-        >
-      </div>
-
-      <div class="form-group">
-        <label for="contactSubject">Sujet</label>
-        <input
-          type="text"
-          id="contactSubject"
-          name="subject"
-          placeholder="Objet de votre message"
-          required
-        >
-      </div>
-
-      <div class="form-group">
-        <label for="contactMessage">Votre message</label>
-        <textarea
-          id="contactMessage"
-          name="message"
-          rows="6"
-          placeholder="Écrivez votre message ici..."
-          required
-          minlength="10"
-        ></textarea>
-      </div>
-
-      <button type="submit" class="animated-submit">
-        <span>M'envoyer un message</span>
-        <span class="submit-arrow">→</span>
-      </button>
-
-      <p id="formStatus" class="form-status" role="status" aria-live="polite"></p>
-
-    </form>
-
-    <a class="contact-email" href="mailto:cianney.dev@gmail.com">
-      cianney.dev@gmail.com
-    </a>
-
-  </div>
-</section>
+    </section>
 
   </main>
 
+
   <!-- FOOTER -->
-
   <footer class="footer">
-    <div class="container footer-content">
 
-      <a href="#home" class="logo">
-        <span class="logo-icon">C</span>
-        <span>CDI<span class="logo-dot">.</span></span>
-      </a>
+    <div class="container">
 
-      <p>
-        © <span id="currentYear">2026</span> CDI — Cianney.
-        Tous droits réservés.
-      </p>
+      <div class="footer-main">
 
-      <a href="#home" class="back-to-top">
-        Retour en haut ↑
-      </a>
+        <div class="footer-brand">
+
+          <a href="#home" class="logo">
+            <span class="logo-mark">C</span>
+            <span>CDI<span class="logo-dot">.</span></span>
+          </a>
+
+          <p>
+            Cianney — Developer & Digital Creator.
+            Construire les idées de demain.
+          </p>
+
+        </div>
+
+
+        <div class="footer-links">
+
+          <h3>Navigation</h3>
+
+          <a href="#home">Accueil</a>
+          <a href="#vision">Vision</a>
+          <a href="#features">Fonctionnalités</a>
+          <a href="#ecosystem">Écosystème</a>
+
+        </div>
+
+
+        <div class="footer-links">
+
+          <h3>Découvrir</h3>
+
+          <a href="#roadmap">Roadmap</a>
+          <a href="#founder">Fondateur</a>
+          <a href="#contact">Contact</a>
+          <a href="mailto:cianney.dev@gmail.com">Email</a>
+
+        </div>
+
+      </div>
+
+
+      <div class="footer-bottom">
+
+        <p>
+          © <span id="current-year">2026</span>
+          CDI — Cianney. Tous droits réservés.
+        </p>
+
+        <a href="#top" class="back-to-top">
+          Retour en haut ↑
+        </a>
+
+      </div>
 
     </div>
-  </footer>
 
-  <script src="js/script.js"></script>
+  </footer>
 
 </body>
 </html>

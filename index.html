@@ -4,482 +4,504 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#101318">
 
   <title>CDI — Cianney | Developer & Digital Creator</title>
 
-  <meta name="description" content="Découvrez l'univers CDI de Cianney : développement web, design numérique, créativité et expériences digitales.">
+  <meta name="description" content="Découvrez Cianney, développeur et créateur digital, et sa vision d'une plateforme technologique tout-en-un pour les développeurs du monde entier.">
 
-  <meta name="author" content="Cianney">
-  <meta name="robots" content="index, follow">
-
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="CDI — Cianney | Developer & Digital Creator">
-  <meta property="og:description" content="Building digital experiences. Découvrez mon univers numérique.">
-  <meta property="og:url" content="https://pulseafrica.github.io/cdi/">
-  <meta property="og:image" content="https://pulseafrica.github.io/cdi/images/cianney.jpg">
-
-  <link rel="canonical" href="https://pulseafrica.github.io/cdi/">
+  <meta name="theme-color" content="#0b1020">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="css/style.css">
 </head>
 
 <body>
 
-<div class="app">
+  <!-- NAVIGATION -->
+  <header class="header">
+    <nav class="navbar container">
 
-  <!-- SIDEBAR -->
-  <aside class="sidebar" id="sidebar">
-
-    <div class="sidebar-top">
-
-      <a href="#home" class="brand" aria-label="CDI - Accueil">
-        <span class="brand-icon">C</span>
-        <span>CDI</span>
+      <a href="#home" class="logo">
+        <span class="logo-icon">C</span>
+        <span>CDI<span class="logo-dot">.</span></span>
       </a>
 
-      <button class="new-chat" id="newChat" type="button">
-        <span>＋</span>
-        Nouvelle visite
+      <button class="menu-toggle" id="menuToggle"
+        aria-label="Ouvrir le menu" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
       </button>
 
-    </div>
+      <div class="nav-menu" id="navMenu">
+        <a href="#home" class="nav-link active">Accueil</a>
+        <a href="#vision" class="nav-link">Vision</a>
+        <a href="#features" class="nav-link">Fonctionnalités</a>
+        <a href="#roadmap" class="nav-link">Roadmap</a>
+        <a href="#founder" class="nav-link">Fondateur</a>
+        <a href="#contact" class="nav-contact">Contact ↗</a>
+      </div>
 
-    <button
-      id="closeSidebar"
-      type="button"
-      aria-label="Fermer le menu"
-    >
-      ×
-    </button>
+    </nav>
+  </header>
 
-    <div class="sidebar-section">
+  <main>
 
-      <p class="sidebar-label">NAVIGATION</p>
+    <!-- HERO -->
+    <section class="hero section" id="home">
+      <div class="hero-glow"></div>
 
-      <nav aria-label="Navigation principale">
+      <div class="container hero-content">
 
-        <a href="#home" class="nav-link active">
-          <span aria-hidden="true">⌂</span> Accueil
-        </a>
+        <div class="hero-text reveal">
+          <div class="eyebrow">
+            <span class="status-dot"></span>
+            BUILDING THE FUTURE OF DEVELOPMENT
+          </div>
 
-        <a href="#about" class="nav-link">
-          <span aria-hidden="true">◈</span> À propos
-        </a>
+          <h1>
+            Everything developers need.
+            <span>One platform.</span>
+          </h1>
 
-        <a href="#skills" class="nav-link">
-          <span aria-hidden="true">⌘</span> Compétences
-        </a>
+          <p class="hero-description">
+            Une nouvelle vision du développement logiciel.
+            Coder, construire, collaborer, héberger et déployer
+            des applications dans un seul environnement,
+            intelligent et connecté.
+          </p>
 
-        <a href="#projects" class="nav-link">
-          <span aria-hidden="true">▣</span> Projets
-        </a>
+          <div class="hero-actions">
+            <a href="#vision" class="btn btn-primary">
+              Découvrir la vision <span>↗</span>
+            </a>
 
-        <a href="#services" class="nav-link">
-          <span aria-hidden="true">◇</span> Services
-        </a>
+            <a href="#features" class="btn btn-secondary">
+              Explorer les fonctionnalités
+            </a>
+          </div>
 
-        <a href="#contact" class="nav-link">
-          <span aria-hidden="true">✉</span> Contact
-        </a>
+          <div class="hero-note">
+            <span class="status-dot"></span>
+            Un projet en phase de conception
+          </div>
+        </div>
 
-      </nav>
+        <!-- VISUAL -->
+        <div class="hero-visual reveal">
 
-    </div>
+          <div class="visual-window">
 
-    <div class="sidebar-bottom">
+            <div class="window-top">
+              <div class="window-dots">
+                <i></i><i></i><i></i>
+              </div>
+              <span>developer.studio</span>
+              <span class="window-menu">•••</span>
+            </div>
 
-      <div class="profile">
+            <div class="editor-layout">
 
-        <img
-          src="images/cianney.jpg"
-          alt="Portrait de Cianney"
-          class="avatar profile-photo"
-        >
+              <aside class="editor-sidebar">
+                <span class="sidebar-icon active">⌘</span>
+                <span class="sidebar-icon">⌕</span>
+                <span class="sidebar-icon">⑂</span>
+                <span class="sidebar-icon">⚙</span>
+              </aside>
 
-        <div class="profile-info">
-          <strong>Cianney</strong>
-          <span>
-            <i class="online-dot"></i>
-            Developer & Creator
-          </span>
+              <div class="editor-content">
+                <div class="editor-tab">
+                  <span>⌘</span> app.js
+                </div>
+
+                <div class="code-lines">
+                  <p><span class="line-number">01</span> <span class="code-purple">const</span> platform = {</p>
+                  <p><span class="line-number">02</span> &nbsp; <span class="code-blue">code</span>: <span class="code-green">true</span>,</p>
+                  <p><span class="line-number">03</span> &nbsp; <span class="code-blue">cloud</span>: <span class="code-green">true</span>,</p>
+                  <p><span class="line-number">04</span> &nbsp; <span class="code-blue">database</span>: <span class="code-green">true</span>,</p>
+                  <p><span class="line-number">05</span> &nbsp; <span class="code-blue">AI</span>: <span class="code-green">true</span></p>
+                  <p><span class="line-number">06</span> };</p>
+                  <p><span class="line-number">07</span></p>
+                  <p><span class="line-number">08</span> <span class="code-purple">build</span>(platform);<span class="cursor">|</span></p>
+                </div>
+
+              </div>
+            </div>
+
+            <div class="preview-panel">
+              <div>
+                <span class="preview-label">PROJECT STATUS</span>
+                <strong>Future in progress</strong>
+              </div>
+              <span class="preview-icon">↗</span>
+            </div>
+
+          </div>
+
+          <div class="floating-card floating-one">
+            <span class="floating-icon">✦</span>
+            <div>
+              <strong>AI powered</strong>
+              <small>Intelligence intégrée</small>
+            </div>
+          </div>
+
+          <div class="floating-card floating-two">
+            <span class="floating-icon">⌘</span>
+            <div>
+              <strong>One ecosystem</strong>
+              <small>Une seule expérience</small>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="container hero-bottom">
+        <span>DESIGNED FOR DEVELOPERS</span>
+        <span>CODE · CLOUD · DATABASE · AI</span>
+      </div>
+    </section>
+
+    <!-- VISION -->
+    <section class="section vision-section" id="vision">
+      <div class="container">
+
+        <div class="section-heading reveal">
+          <span class="section-tag">01 — NOTRE VISION</span>
+
+          <h2>
+            Le développement ne devrait pas
+            <span>être fragmenté.</span>
+          </h2>
+
+          <p>
+            Aujourd'hui, les développeurs utilisent plusieurs outils
+            pour construire une seule application. Notre ambition est
+            de réunir ces expériences dans un environnement cohérent.
+          </p>
+        </div>
+
+        <div class="vision-grid">
+
+          <article class="vision-card reveal">
+            <span class="card-number">01</span>
+            <div class="vision-icon">⌘</div>
+            <h3>Créer</h3>
+            <p>
+              Écrire du code, concevoir des interfaces et développer
+              des applications depuis un environnement intégré.
+            </p>
+          </article>
+
+          <article class="vision-card reveal">
+            <span class="card-number">02</span>
+            <div class="vision-icon">◈</div>
+            <h3>Connecter</h3>
+            <p>
+              Relier les bases de données, les API, les services
+              backend et les outils nécessaires aux projets.
+            </p>
+          </article>
+
+          <article class="vision-card reveal">
+            <span class="card-number">03</span>
+            <div class="vision-icon">↗</div>
+            <h3>Déployer</h3>
+            <p>
+              Préparer, héberger et mettre les applications en ligne
+              avec des processus de déploiement simplifiés.
+            </p>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section class="section features-section" id="features">
+      <div class="container">
+
+        <div class="section-heading reveal">
+          <span class="section-tag">02 — ÉCOSYSTÈME</span>
+
+          <h2>
+            Tous les outils.
+            <span>Une expérience.</span>
+          </h2>
+
+          <p>
+            Les six grands piliers envisagés pour construire
+            une plateforme complète destinée aux développeurs.
+          </p>
+        </div>
+
+        <div class="features-grid">
+
+          <article class="feature-card reveal">
+            <div class="feature-top">
+              <span class="feature-icon blue">⌨</span>
+              <span class="feature-index">01</span>
+            </div>
+            <h3>Code Studio</h3>
+            <p>
+              Un éditeur de code moderne avec coloration syntaxique,
+              gestion de fichiers et outils de développement.
+            </p>
+            <span class="feature-label">ONLINE IDE</span>
+          </article>
+
+          <article class="feature-card reveal">
+            <div class="feature-top">
+              <span class="feature-icon purple">◈</span>
+              <span class="feature-index">02</span>
+            </div>
+            <h3>Backend & Database</h3>
+            <p>
+              Des bases de données, une authentification,
+              du stockage et des API pour les applications.
+            </p>
+            <span class="feature-label">BACKEND INFRASTRUCTURE</span>
+          </article>
+
+          <article class="feature-card reveal">
+            <div class="feature-top">
+              <span class="feature-icon cyan">↗</span>
+              <span class="feature-index">03</span>
+            </div>
+            <h3>Cloud & Deploy</h3>
+            <p>
+              Hébergement, déploiement continu et gestion
+              des applications dans le cloud.
+            </p>
+            <span class="feature-label">CLOUD PLATFORM</span>
+          </article>
+
+          <article class="feature-card reveal">
+            <div class="feature-top">
+              <span class="feature-icon green">⑂</span>
+              <span class="feature-index">04</span>
+            </div>
+            <h3>Git & Collaboration</h3>
+            <p>
+              Dépôts de code, historique des modifications,
+              branches et collaboration entre développeurs.
+            </p>
+            <span class="feature-label">VERSION CONTROL</span>
+          </article>
+
+          <article class="feature-card reveal">
+            <div class="feature-top">
+              <span class="feature-icon orange">✦</span>
+              <span class="feature-index">05</span>
+            </div>
+            <h3>AI Developer</h3>
+            <p>
+              Un assistant intelligent pour expliquer du code,
+              proposer des solutions et accélérer le développement.
+            </p>
+            <span class="feature-label">ARTIFICIAL INTELLIGENCE</span>
+          </article>
+
+          <article class="feature-card reveal">
+            <div class="feature-top">
+              <span class="feature-icon pink">◉</span>
+              <span class="feature-index">06</span>
+            </div>
+            <h3>Live Preview</h3>
+            <p>
+              Prévisualisation des applications et expérience
+              de développement avec retour instantané.
+            </p>
+            <span class="feature-label">LIVE DEVELOPMENT</span>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ROADMAP -->
+    <section class="section roadmap-section" id="roadmap">
+      <div class="container">
+
+        <div class="section-heading reveal">
+          <span class="section-tag">03 — FEUILLE DE ROUTE</span>
+
+          <h2>
+            Une grande vision.
+            <span>Construite étape par étape.</span>
+          </h2>
+
+          <p>
+            Un projet ambitieux demande une progression structurée.
+            Chaque étape doit poser des bases solides.
+          </p>
+        </div>
+
+        <div class="roadmap">
+
+          <div class="roadmap-item reveal">
+            <div class="roadmap-marker">01</div>
+            <div class="roadmap-content">
+              <span class="roadmap-status">ÉTAPE DE CONCEPTION</span>
+              <h3>Vision & identité</h3>
+              <p>
+                Définir la mission, le positionnement, le nom,
+                l'identité visuelle et l'architecture du produit.
+              </p>
+            </div>
+          </div>
+
+          <div class="roadmap-item reveal">
+            <div class="roadmap-marker">02</div>
+            <div class="roadmap-content">
+              <span class="roadmap-status">À CONSTRUIRE</span>
+              <h3>Première expérience de développement</h3>
+              <p>
+                Concevoir une interface, un éditeur de code
+                et un système de gestion de projets.
+              </p>
+            </div>
+          </div>
+
+          <div class="roadmap-item reveal">
+            <div class="roadmap-marker">03</div>
+            <div class="roadmap-content">
+              <span class="roadmap-status">À CONSTRUIRE</span>
+              <h3>Infrastructure & backend</h3>
+              <p>
+                Développer les fondations techniques :
+                bases de données, authentification, API et stockage.
+              </p>
+            </div>
+          </div>
+
+          <div class="roadmap-item reveal">
+            <div class="roadmap-marker">04</div>
+            <div class="roadmap-content">
+              <span class="roadmap-status">À CONSTRUIRE</span>
+              <h3>Cloud, IA & déploiement</h3>
+              <p>
+                Ajouter les outils de déploiement, l'assistance IA
+                et les fonctionnalités avancées.
+              </p>
+            </div>
+          </div>
+
+          <div class="roadmap-item reveal">
+            <div class="roadmap-marker">05</div>
+            <div class="roadmap-content">
+              <span class="roadmap-status">VISION À LONG TERME</span>
+              <h3>Écosystème international</h3>
+              <p>
+                Faire évoluer la plateforme et développer
+                une communauté mondiale de créateurs et développeurs.
+              </p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- FOUNDER -->
+    <section class="section founder-section" id="founder">
+      <div class="container founder-grid">
+
+        <div class="founder-visual reveal">
+          <div class="founder-avatar">
+            <span>C</span>
+          </div>
+          <div class="founder-caption">
+            <span class="status-dot"></span>
+            DEVELOPER & DIGITAL CREATOR
+          </div>
+        </div>
+
+        <div class="founder-text reveal">
+          <span class="section-tag">04 — LE FONDATEUR</span>
+
+          <h2>
+            Derrière chaque grande idée,
+            <span>une vision.</span>
+          </h2>
+
+          <p>
+            Je suis Cianney, développeur et créateur digital.
+            Je développe mes compétences dans la programmation
+            et les technologies numériques avec une ambition :
+            participer à la création de solutions technologiques
+            utiles à l'échelle internationale.
+          </p>
+
+          <p>
+            Ce projet représente une vision à long terme :
+            rendre le développement logiciel plus accessible,
+            connecté et intelligent.
+          </p>
+
+          <a href="#contact" class="text-link">
+            Entrer en contact <span>↗</span>
+          </a>
         </div>
 
       </div>
-
-    </div>
-
-  </aside>
-
-  <!-- OVERLAY -->
-  <div class="overlay" id="overlay"></div>
-
-  <!-- MAIN -->
-  <main class="main">
-
-    <!-- TOPBAR -->
-    <header class="topbar">
-
-      <button
-        class="menu-button"
-        id="menuButton"
-        type="button"
-        aria-label="Ouvrir le menu"
-        aria-controls="sidebar"
-        aria-expanded="false"
-      >
-        ☰
-      </button>
-
-      <div class="topbar-brand">
-        CDI <span style="color:#7da7df">/</span> Cianney
-      </div>
-
-      <a href="#contact" class="top-contact">
-        Me contacter ↗
-      </a>
-
-    </header>
-
-    <!-- HOME -->
-    <section class="content hero" id="home">
-
-      <div class="hero-decoration"></div>
-
-      <div class="hero-content">
-
-        <p class="eyebrow">WELCOME TO MY DIGITAL WORLD</p>
-
-        <h1>
-          Bonjour, je suis
-          <span class="accent">Cianney.</span>
-        </h1>
-
-        <h2>Developer & Digital Creator</h2>
-
-        <p>
-          Je construis des expériences numériques modernes,
-          créatives et utiles. J'explore le développement web,
-          le design et les nouvelles technologies pour donner
-          vie à des idées ambitieuses.
-        </p>
-
-        <div class="hero-actions">
-
-          <a href="#projects" class="btn-primary">
-            Découvrir mes projets →
-          </a>
-
-          <a href="#about" class="btn-secondary">
-            En savoir plus
-          </a>
-
-        </div>
-
-      </div>
-
-      <div class="portrait-card">
-
-        <img
-          src="images/cianney.jpg"
-          alt="Cianney — Developer & Digital Creator"
-          class="hero-photo"
-          fetchpriority="high"
-        >
-
-        <div class="portrait-caption">
-          <strong>Cianney</strong>
-          <span>Developer & Digital Creator</span>
-        </div>
-
-      </div>
-
-    </section>
-
-    <!-- ABOUT -->
-    <section class="content section" id="about">
-
-      <div class="section-heading">
-
-        <span>01 — ABOUT ME</span>
-
-        <h2>À propos de moi</h2>
-
-        <p>
-          Découvrir mon univers, ma vision et mon parcours
-          dans le monde du numérique.
-        </p>
-
-      </div>
-
-      <div class="about-card">
-
-        <div class="about-icon">✦</div>
-
-        <h3>Créer. Apprendre. Innover.</h3>
-
-        <p>
-          Je suis Cianney, passionné par le développement web
-          et la création digitale. Je m'intéresse à la manière
-          dont la technologie peut transformer les idées
-          en expériences concrètes.
-
-          <br><br>
-
-          Mon objectif est de progresser continuellement,
-          développer mes compétences et créer des projets
-          numériques avec une identité forte.
-        </p>
-
-      </div>
-
-    </section>
-
-    <!-- SKILLS -->
-    <section class="content section" id="skills">
-
-      <div class="section-heading">
-
-        <span>02 — MY SKILLS</span>
-
-        <h2>Mes compétences</h2>
-
-        <p>
-          Les technologies et domaines que j'explore
-          pour construire mon univers numérique.
-        </p>
-
-      </div>
-
-      <div class="skills-grid">
-
-        <article class="skill-card">
-
-          <div class="skill-icon">HTML</div>
-
-          <h3>HTML5</h3>
-
-          <p>
-            Création de structures web modernes,
-            organisées et accessibles.
-          </p>
-
-        </article>
-
-        <article class="skill-card">
-
-          <div class="skill-icon">CSS</div>
-
-          <h3>CSS3</h3>
-
-          <p>
-            Design, animations, interfaces élégantes
-            et adaptation mobile.
-          </p>
-
-        </article>
-
-        <article class="skill-card">
-
-          <div class="skill-icon">JS</div>
-
-          <h3>JavaScript</h3>
-
-          <p>
-            Interactions dynamiques et fonctionnalités
-            pour les applications web.
-          </p>
-
-        </article>
-
-        <article class="skill-card">
-
-          <div class="skill-icon">✦</div>
-
-          <h3>Creative Design</h3>
-
-          <p>
-            Recherche visuelle, créativité et conception
-            d'expériences numériques.
-          </p>
-
-        </article>
-
-      </div>
-
-    </section>
-
-    <!-- PROJECTS -->
-    <section class="content section" id="projects">
-
-      <div class="section-heading">
-
-        <span>03 — SELECTED WORK</span>
-
-        <h2>Mes projets</h2>
-
-        <p>
-          Des idées, des expériences et des concepts
-          développés dans mon univers digital.
-        </p>
-
-      </div>
-
-      <div class="projects-grid">
-
-        <article class="project-card">
-
-          <div class="project-visual">CDI.</div>
-
-          <span class="project-label">PERSONAL BRAND</span>
-
-          <h3>CDI Portfolio</h3>
-
-          <p>
-            Mon espace personnel pour présenter mon identité,
-            mes compétences et mon univers créatif.
-          </p>
-
-          <a href="#home">
-            Explorer le portfolio →
-          </a>
-
-        </article>
-
-        <article class="project-card">
-
-          <div class="project-visual">CU.</div>
-
-          <span class="project-label">CREATIVE CONCEPT</span>
-
-          <h3>Creative Universe</h3>
-
-          <p>
-            Un concept créatif autour du design,
-            de la technologie et de l'innovation numérique.
-          </p>
-
-          <a href="#contact">
-            En savoir plus →
-          </a>
-
-        </article>
-
-      </div>
-
-    </section>
-
-    <!-- SERVICES -->
-    <section class="content section" id="services">
-
-      <div class="section-heading">
-
-        <span>04 — WHAT I DO</span>
-
-        <h2>Mes domaines d'activité</h2>
-
-        <p>
-          Les domaines dans lesquels je développe
-          mon savoir-faire.
-        </p>
-
-      </div>
-
-      <div class="services-list">
-
-        <article class="service-item">
-
-          <span class="service-number">01</span>
-
-          <div>
-            <h3>Web Development</h3>
-            <p>Création de sites web modernes et responsive.</p>
-          </div>
-
-          <span class="service-arrow">↗</span>
-
-        </article>
-
-        <article class="service-item">
-
-          <span class="service-number">02</span>
-
-          <div>
-            <h3>Digital Design</h3>
-            <p>Conception d'interfaces visuelles et créatives.</p>
-          </div>
-
-          <span class="service-arrow">↗</span>
-
-        </article>
-
-        <article class="service-item">
-
-          <span class="service-number">03</span>
-
-          <div>
-            <h3>Creative Projects</h3>
-            <p>Transformation des idées en concepts numériques.</p>
-          </div>
-
-          <span class="service-arrow">↗</span>
-
-        </article>
-
-      </div>
-
     </section>
 
     <!-- CONTACT -->
-    <section class="content" id="contact">
+    <section class="section contact-section" id="contact">
+      <div class="container">
 
-      <div class="contact-section">
+        <div class="contact-card reveal">
+          <span class="section-tag">05 — CONTACT</span>
 
-        <h2>Construisons quelque chose ensemble.</h2>
+          <h2>
+            Construisons
+            <span>l'avenir du développement.</span>
+          </h2>
 
-        <p>
-          Une idée, une collaboration ou un projet numérique ?
-          Je serais heureux d'échanger avec vous.
-        </p>
+          <p>
+            Une idée, une collaboration ou un projet technologique ?
+            Entrons en contact.
+          </p>
 
-        <a
-          href="mailto:cianney.dev@gmail.com"
-          class="btn-primary"
-        >
-          Envoyer un message ↗
-        </a>
+          <a href="mailto:cianney.dev@gmail.com"
+             class="btn btn-primary">
+            Me contacter <span>↗</span>
+          </a>
+
+          <span class="contact-email">cianney.dev@gmail.com</span>
+        </div>
 
       </div>
-
     </section>
-
-    <!-- FOOTER -->
-    <footer class="content footer">
-
-      <div class="footer-content">
-
-        <p>
-          © <span id="year"></span> CDI — Cianney.
-          Tous droits réservés.
-        </p>
-
-        <a href="mailto:cianney.dev@gmail.com">
-          cianney.dev@gmail.com
-        </a>
-
-      </div>
-
-    </footer>
 
   </main>
 
-</div>
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-content">
 
-<script src="js/script.js"></script>
+      <a href="#home" class="logo">
+        <span class="logo-icon">C</span>
+        <span>CDI<span class="logo-dot">.</span></span>
+      </a>
+
+      <p>
+        © <span id="currentYear"></span> CDI — Cianney.
+        Tous droits réservés.
+      </p>
+
+      <a href="#home" class="back-top">Retour en haut ↑</a>
+
+    </div>
+  </footer>
+
+  <script src="js/script.js"></script>
 
 </body>
 </html>

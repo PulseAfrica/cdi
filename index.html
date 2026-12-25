@@ -560,37 +560,87 @@
       </div>
     </section>
 
-    <!-- CONTACT -->
+   
+<!-- CONTACT -->
 
-    <section class="section contact" id="contact">
-      <div class="container contact-container reveal">
+<section class="section contact" id="contact">
+  <div class="container contact-container reveal">
 
-        <span class="eyebrow">LET'S CONNECT</span>
+    <span class="eyebrow">LET'S CONNECT</span>
 
-        <h2>
-          Une idée ?
-          <span>Construisons ensemble.</span>
-        </h2>
+    <h2>
+      Une idée ?
+      <span>Construisons ensemble.</span>
+    </h2>
 
-        <p>
-          Pour une collaboration, une question
-          ou une opportunité, prenons contact.
-        </p>
+    <p>
+      Pour une collaboration, une question
+      ou une opportunité, prenons contact.
+    </p>
 
-        <a
-          href="mailto:cianney.dev@gmail.com?subject=Contact%20CDI"
-          class="animated-submit"
+    <form id="contactForm" class="contact-form">
+
+      <div class="form-group">
+        <label for="contactName">Nom complet</label>
+        <input
+          type="text"
+          id="contactName"
+          name="name"
+          placeholder="Votre nom"
+          required
+          minlength="2"
         >
-          <span>Submit</span>
-          <span class="submit-arrow">→</span>
-        </a>
-
-        <a class="contact-email" href="mailto:cianney.dev@gmail.com">
-          cianney.dev@gmail.com
-        </a>
-
       </div>
-    </section>
+
+      <div class="form-group">
+        <label for="contactEmail">Adresse e-mail</label>
+        <input
+          type="email"
+          id="contactEmail"
+          name="email"
+          placeholder="exemple@email.com"
+          required
+        >
+      </div>
+
+      <div class="form-group">
+        <label for="contactSubject">Sujet</label>
+        <input
+          type="text"
+          id="contactSubject"
+          name="subject"
+          placeholder="Objet de votre message"
+          required
+        >
+      </div>
+
+      <div class="form-group">
+        <label for="contactMessage">Votre message</label>
+        <textarea
+          id="contactMessage"
+          name="message"
+          rows="6"
+          placeholder="Écrivez votre message ici..."
+          required
+          minlength="10"
+        ></textarea>
+      </div>
+
+      <button type="submit" class="animated-submit">
+        <span>M'envoyer un message</span>
+        <span class="submit-arrow">→</span>
+      </button>
+
+      <p id="formStatus" class="form-status" role="status" aria-live="polite"></p>
+
+    </form>
+
+    <a class="contact-email" href="mailto:cianney.dev@gmail.com">
+      cianney.dev@gmail.com
+    </a>
+
+  </div>
+</section>
 
   </main>
 

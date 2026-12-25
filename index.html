@@ -1,93 +1,658 @@
 
-<!-- =========================================
-     DEVELOPER TOOLBOX
-========================================= -->
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<section class="developer-toolbox" id="ecosystem">
+  <meta name="description" content="CDI — Cianney, Developer & Digital Creator. Découvrez une vision d'un nouvel écosystème technologique pour les développeurs.">
 
-  <div class="toolbox-container">
+  <meta name="theme-color" content="#101318">
 
-    <span class="toolbox-label">DEVELOPER ECOSYSTEM</span>
+  <title>CDI — Cianney | Developer & Digital Creator</title>
 
-    <h2>
-      La boîte à outils de nos
-      <span>développeurs.</span>
-    </h2>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-    <p class="toolbox-description">
-      Un écosystème qui rassemble les technologies,
-      les outils et les services essentiels au développement.
-    </p>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-    <div class="tools-grid">
+  <link rel="stylesheet" href="css/style.css">
+</head>
 
-      <div class="tool-item">
-        <img src="https://cdn.simpleicons.org/rubyonrails/CC0000" alt="Ruby on Rails">
-        <span>Rails</span>
+<body>
+
+  <!-- =====================================
+       HEADER
+  ====================================== -->
+
+  <header class="header">
+    <div class="container nav-container">
+
+      <a href="#home" class="logo">
+        <span class="logo-icon">C</span>
+        <span>CDI<span class="logo-dot">.</span></span>
+      </a>
+
+      <button class="menu-toggle" id="menuToggle"
+        aria-label="Ouvrir le menu"
+        aria-expanded="false"
+        aria-controls="navMenu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav class="nav-menu" id="navMenu">
+        <a href="#home" class="nav-link active">Accueil</a>
+        <a href="#vision" class="nav-link">Vision</a>
+        <a href="#features" class="nav-link">Fonctionnalités</a>
+        <a href="#ecosystem" class="nav-link">Écosystème</a>
+        <a href="#roadmap" class="nav-link">Roadmap</a>
+        <a href="#founder" class="nav-link">Fondateur</a>
+        <a href="#contact" class="nav-link">Contact</a>
+      </nav>
+
+    </div>
+  </header>
+
+
+  <main>
+
+    <!-- =====================================
+         HERO
+    ====================================== -->
+
+    <section class="hero section" id="home">
+
+      <div class="container hero-grid">
+
+        <div class="hero-content reveal">
+
+          <span class="eyebrow">
+            DEVELOPER & DIGITAL CREATOR
+          </span>
+
+          <h1>
+            Everything developers need.
+            <span>One platform.</span>
+          </h1>
+
+          <p class="hero-description">
+            Une nouvelle vision du développement logiciel :
+            réunir le code, le backend, le cloud,
+            la collaboration et l'intelligence artificielle
+            dans un seul écosystème.
+          </p>
+
+          <div class="hero-buttons">
+            <a href="#vision" class="btn btn-primary">
+              Découvrir la vision <span>→</span>
+            </a>
+
+            <a href="#contact" class="btn btn-outline">
+              Me contacter
+            </a>
+          </div>
+
+          <div class="hero-note">
+            <span class="status-dot"></span>
+            Une vision en cours de construction
+          </div>
+
+        </div>
+
+
+        <!-- DEVELOPER EDITOR -->
+
+        <div class="editor-window reveal">
+
+          <div class="editor-header">
+            <div class="window-dots">
+              <span></span>
+              <span></span>
+              <span></span>
+            </div>
+
+            <span class="editor-title">developer-platform.js</span>
+          </div>
+
+          <div class="editor-body">
+
+            <div class="code-line">
+              <span class="line-number">01</span>
+              <span class="code-purple">const</span>
+              <span class="code-blue"> platform</span> =
+              <span class="code-yellow">{</span>
+            </div>
+
+            <div class="code-line indent">
+              <span class="line-number">02</span>
+              <span class="code-blue">code</span>:
+              <span class="code-green">true</span>,
+            </div>
+
+            <div class="code-line indent">
+              <span class="line-number">03</span>
+              <span class="code-blue">backend</span>:
+              <span class="code-green">true</span>,
+            </div>
+
+            <div class="code-line indent">
+              <span class="line-number">04</span>
+              <span class="code-blue">cloud</span>:
+              <span class="code-green">true</span>,
+            </div>
+
+            <div class="code-line indent">
+              <span class="line-number">05</span>
+              <span class="code-blue">collaboration</span>:
+              <span class="code-green">true</span>,
+            </div>
+
+            <div class="code-line indent">
+              <span class="line-number">06</span>
+              <span class="code-blue">artificialIntelligence</span>:
+              <span class="code-green">true</span>
+            </div>
+
+            <div class="code-line">
+              <span class="line-number">07</span>
+              <span class="code-yellow">}</span>;
+            </div>
+
+            <div class="code-line space-top">
+              <span class="line-number">08</span>
+              <span class="code-purple">console</span>.
+              <span class="code-blue">log</span>(
+            </div>
+
+            <div class="code-line indent">
+              <span class="line-number">09</span>
+              <span class="code-orange">"The future starts here."</span>
+            </div>
+
+            <div class="code-line">
+              <span class="line-number">10</span>
+              );
+            </div>
+
+          </div>
+
+          <div class="editor-footer">
+            <span>● JavaScript</span>
+            <span>UTF-8</span>
+            <span>CDI Studio</span>
+          </div>
+
+        </div>
+
       </div>
 
-      <div class="tool-item">
-        <img src="https://cdn.simpleicons.org/figma/F24E1E" alt="Figma">
-        <span>Figma</span>
+    </section>
+
+
+    <!-- =====================================
+         VISION
+    ====================================== -->
+
+    <section class="section vision" id="vision">
+
+      <div class="container">
+
+        <div class="section-heading reveal">
+          <span class="eyebrow">OUR VISION</span>
+
+          <h2>
+            Le développement,
+            <span>sans frontières.</span>
+          </h2>
+
+          <p>
+            Notre ambition est de simplifier le travail
+            des développeurs en réunissant les outils
+            essentiels dans un environnement cohérent.
+          </p>
+        </div>
+
+
+        <div class="vision-grid">
+
+          <article class="vision-card reveal">
+            <div class="card-icon">⌨</div>
+            <h3>Créer</h3>
+            <p>
+              Écrire, modifier et organiser du code
+              dans un environnement de développement moderne.
+            </p>
+          </article>
+
+          <article class="vision-card reveal">
+            <div class="card-icon">⌘</div>
+            <h3>Connecter</h3>
+            <p>
+              Relier les applications, les bases de données
+              et les services nécessaires aux projets.
+            </p>
+          </article>
+
+          <article class="vision-card reveal">
+            <div class="card-icon">↗</div>
+            <h3>Déployer</h3>
+            <p>
+              Préparer, publier et faire évoluer
+              les applications sur le cloud.
+            </p>
+          </article>
+
+        </div>
+
       </div>
 
-      <div class="tool-item">
-        <img src="https://cdn.simpleicons.org/docker/2496ED" alt="Docker">
-        <span>Docker</span>
+    </section>
+
+
+    <!-- =====================================
+         FEATURES
+    ====================================== -->
+
+    <section class="section features" id="features">
+
+      <div class="container">
+
+        <div class="section-heading reveal">
+          <span class="eyebrow">PLATFORM FEATURES</span>
+
+          <h2>
+            Tout ce dont un développeur
+            <span>a besoin.</span>
+          </h2>
+
+          <p>
+            Six grands piliers pour imaginer
+            une plateforme de développement complète.
+          </p>
+        </div>
+
+
+        <div class="features-grid">
+
+          <article class="feature-card reveal">
+            <div class="feature-icon">⌨</div>
+            <h3>Code Studio</h3>
+            <p>
+              Un éditeur de code intelligent,
+              avec une expérience de développement
+              directement dans le navigateur.
+            </p>
+            <span class="feature-tag">IDE & Editor</span>
+          </article>
+
+          <article class="feature-card reveal">
+            <div class="feature-icon">◈</div>
+            <h3>Backend & Database</h3>
+            <p>
+              Une infrastructure pour gérer
+              les bases de données, les API,
+              l'authentification et les utilisateurs.
+            </p>
+            <span class="feature-tag">Backend</span>
+          </article>
+
+          <article class="feature-card reveal">
+            <div class="feature-icon">☁</div>
+            <h3>Cloud & Deploy</h3>
+            <p>
+              Des outils pour héberger,
+              déployer et gérer les applications
+              sur une infrastructure cloud.
+            </p>
+            <span class="feature-tag">Cloud Hosting</span>
+          </article>
+
+          <article class="feature-card reveal">
+            <div class="feature-icon">⑂</div>
+            <h3>Git & Collaboration</h3>
+            <p>
+              Un espace pour gérer les versions,
+              collaborer en équipe et suivre
+              les évolutions du code.
+            </p>
+            <span class="feature-tag">Version Control</span>
+          </article>
+
+          <article class="feature-card reveal">
+            <div class="feature-icon">✧</div>
+            <h3>AI Developer</h3>
+            <p>
+              Une intelligence artificielle
+              pour assister les développeurs
+              dans la création et la compréhension du code.
+            </p>
+            <span class="feature-tag">AI Assistant</span>
+          </article>
+
+          <article class="feature-card reveal">
+            <div class="feature-icon">▣</div>
+            <h3>Live Preview</h3>
+            <p>
+              Visualiser les changements,
+              tester les interfaces et suivre
+              les résultats en temps réel.
+            </p>
+            <span class="feature-tag">Live Development</span>
+          </article>
+
+        </div>
+
       </div>
 
-      <div class="tool-item">
-        <img src="https://cdn.simpleicons.org/flutter/02569B" alt="Flutter">
-        <span>Flutter</span>
+    </section>
+
+
+    <!-- =====================================
+         DEVELOPER TOOLBOX
+    ====================================== -->
+
+    <section class="section developer-toolbox" id="ecosystem">
+
+      <div class="container toolbox-container">
+
+        <div class="section-heading reveal">
+
+          <span class="eyebrow">DEVELOPER ECOSYSTEM</span>
+
+          <h2>
+            La boîte à outils de nos
+            <span>développeurs.</span>
+          </h2>
+
+          <p>
+            Un écosystème inspiré des technologies,
+            outils et services qui font avancer
+            le monde du développement.
+          </p>
+
+        </div>
+
+
+        <div class="tools-grid">
+
+          <div class="tool-item reveal">
+            <img src="https://cdn.simpleicons.org/rubyonrails/CC0000" alt="Ruby on Rails">
+            <span>Rails</span>
+          </div>
+
+          <div class="tool-item reveal">
+            <img src="https://cdn.simpleicons.org/figma/F24E1E" alt="Figma">
+            <span>Figma</span>
+          </div>
+
+          <div class="tool-item reveal">
+            <img src="https://cdn.simpleicons.org/docker/2496ED" alt="Docker">
+            <span>Docker</span>
+          </div>
+
+          <div class="tool-item reveal">
+            <img src="https://cdn.simpleicons.org/flutter/02569B" alt="Flutter">
+            <span>Flutter</span>
+          </div>
+
+          <div class="tool-item reveal">
+            <img src="https://cdn.simpleicons.org/github/FFFFFF" alt="GitHub">
+            <span>GitHub</span>
+          </div>
+
+          <div class="tool-item reveal">
+            <img src="https://cdn.simpleicons.org/googleanalytics/E37400" alt="Google Analytics">
+            <span>Google Analytics</span>
+          </div>
+
+          <div class="tool-item reveal">
+            <img src="https://cdn.simpleicons.org/gitlab/FC6D26" alt="GitLab">
+            <span>GitLab</span>
+          </div>
+
+          <div class="tool-item reveal">
+            <img src="https://cdn.simpleicons.org/googlesearchconsole/458CF5" alt="Google Search Console">
+            <span>Search Console</span>
+          </div>
+
+          <div class="tool-item reveal">
+            <img src="https://cdn.simpleicons.org/redmine/B32024" alt="Redmine">
+            <span>Redmine</span>
+          </div>
+
+          <div class="tool-item reveal">
+            <img src="https://cdn.simpleicons.org/visualstudiocode/007ACC" alt="Visual Studio Code">
+            <span>VS Code</span>
+          </div>
+
+          <div class="tool-item reveal">
+            <img src="https://cdn.simpleicons.org/webstorm/FFFFFF" alt="WebStorm">
+            <span>WebStorm</span>
+          </div>
+
+          <div class="tool-item reveal">
+            <img src="https://cdn.simpleicons.org/nestjs/E0234E" alt="NestJS">
+            <span>NestJS</span>
+          </div>
+
+          <div class="tool-item reveal">
+            <img src="https://cdn.simpleicons.org/react/61DAFB" alt="React">
+            <span>React</span>
+          </div>
+
+        </div>
+
+        <p class="toolbox-note">
+          Technologies présentées à titre d'inspiration
+          pour l'écosystème envisagé.
+        </p>
+
       </div>
 
-      <div class="tool-item">
-        <img src="https://cdn.simpleicons.org/github/FFFFFF" alt="GitHub">
-        <span>GitHub</span>
+    </section>
+
+
+    <!-- =====================================
+         ROADMAP
+    ====================================== -->
+
+    <section class="section roadmap" id="roadmap">
+
+      <div class="container">
+
+        <div class="section-heading reveal">
+          <span class="eyebrow">OUR ROADMAP</span>
+
+          <h2>
+            Une vision.
+            <span>Une construction.</span>
+          </h2>
+
+          <p>
+            Construire progressivement un environnement
+            technologique utile aux développeurs du monde entier.
+          </p>
+        </div>
+
+
+        <div class="roadmap-list">
+
+          <article class="roadmap-item reveal">
+            <div class="roadmap-number">01</div>
+            <div>
+              <span class="roadmap-status">PHASE 01</span>
+              <h3>Recherche & Architecture</h3>
+              <p>
+                Étudier les technologies, définir
+                l'architecture et préparer les fondations.
+              </p>
+            </div>
+          </article>
+
+          <article class="roadmap-item reveal">
+            <div class="roadmap-number">02</div>
+            <div>
+              <span class="roadmap-status">PHASE 02</span>
+              <h3>Développement du Studio</h3>
+              <p>
+                Concevoir l'expérience de développement
+                et les premiers outils de création.
+              </p>
+            </div>
+          </article>
+
+          <article class="roadmap-item reveal">
+            <div class="roadmap-number">03</div>
+            <div>
+              <span class="roadmap-status">PHASE 03</span>
+              <h3>Infrastructure & Services</h3>
+              <p>
+                Préparer les services backend,
+                les bases de données et le cloud.
+              </p>
+            </div>
+          </article>
+
+          <article class="roadmap-item reveal">
+            <div class="roadmap-number">04</div>
+            <div>
+              <span class="roadmap-status">PHASE 04</span>
+              <h3>Écosystème & Lancement</h3>
+              <p>
+                Construire les outils collaboratifs,
+                intégrer l'assistance IA et préparer
+                une première version publique.
+              </p>
+            </div>
+          </article>
+
+        </div>
+
       </div>
 
-      <div class="tool-item">
-        <img src="https://cdn.simpleicons.org/googleanalytics/E37400" alt="Google Analytics">
-        <span>Analytics</span>
+    </section>
+
+
+    <!-- =====================================
+         FOUNDER
+    ====================================== -->
+
+    <section class="section founder" id="founder">
+
+      <div class="container founder-grid">
+
+        <div class="founder-visual reveal">
+          <div class="founder-placeholder">
+            <span>CDI</span>
+            <small>DEVELOPER & DIGITAL CREATOR</small>
+          </div>
+        </div>
+
+
+        <div class="founder-content reveal">
+
+          <span class="eyebrow">THE PERSON BEHIND CDI</span>
+
+          <h2>
+            Construire aujourd'hui
+            <span>les idées de demain.</span>
+          </h2>
+
+          <p>
+            Je suis Cianney, développeur et créateur digital.
+            Je m'intéresse à la programmation,
+            aux technologies et à la création
+            de solutions numériques.
+          </p>
+
+          <p>
+            CDI représente mon identité personnelle
+            et ma démarche de création.
+            Mon ambition est de développer progressivement
+            des projets technologiques qui peuvent
+            avoir un impact à l'échelle internationale.
+          </p>
+
+          <a href="#contact" class="btn btn-primary">
+            Entrer en contact <span>→</span>
+          </a>
+
+        </div>
+
       </div>
 
-      <div class="tool-item">
-        <img src="https://cdn.simpleicons.org/gitlab/FC6D26" alt="GitLab">
-        <span>GitLab</span>
+    </section>
+
+
+    <!-- =====================================
+         CONTACT
+    ====================================== -->
+
+    <section class="section contact" id="contact">
+
+      <div class="container contact-container reveal">
+
+        <span class="eyebrow">LET'S CONNECT</span>
+
+        <h2>
+          Une idée ?
+          <span>Construisons ensemble.</span>
+        </h2>
+
+        <p>
+          Pour une collaboration, une question
+          ou une opportunité, prenons contact.
+        </p>
+
+        <a
+          href="mailto:cianney.dev@gmail.com?subject=Contact%20CDI"
+          class="animated-submit"
+        >
+          <span>Submit</span>
+          <span class="submit-arrow">→</span>
+        </a>
+
+        <a class="contact-email" href="mailto:cianney.dev@gmail.com">
+          cianney.dev@gmail.com
+        </a>
+
       </div>
 
-      <div class="tool-item">
-        <img src="https://cdn.simpleicons.org/googlesearchconsole/458CF5" alt="Google Search Console">
-        <span>Search Console</span>
-      </div>
+    </section>
 
-      <div class="tool-item">
-        <img src="https://cdn.simpleicons.org/redmine/B32024" alt="Redmine">
-        <span>Redmine</span>
-      </div>
+  </main>
 
-      <div class="tool-item">
-        <img src="https://cdn.simpleicons.org/visualstudiocode/007ACC" alt="Visual Studio Code">
-        <span>VS Code</span>
-      </div>
 
-      <div class="tool-item">
-        <img src="https://cdn.simpleicons.org/webstorm/FFFFFF" alt="WebStorm">
-        <span>WebStorm</span>
-      </div>
+  <!-- =====================================
+       FOOTER
+  ====================================== -->
 
-      <div class="tool-item">
-        <img src="https://cdn.simpleicons.org/nestjs/E0234E" alt="NestJS">
-        <span>NestJS</span>
-      </div>
+  <footer class="footer">
 
-      <div class="tool-item">
-        <img src="https://cdn.simpleicons.org/react/61DAFB" alt="React">
-        <span>React</span>
-      </div>
+    <div class="container footer-content">
+
+      <a href="#home" class="logo">
+        <span class="logo-icon">C</span>
+        <span>CDI<span class="logo-dot">.</span></span>
+      </a>
+
+      <p>
+        © <span id="currentYear">2026</span> CDI — Cianney.
+        Tous droits réservés.
+      </p>
+
+      <a href="#home" class="back-to-top">
+        Retour en haut ↑
+      </a>
 
     </div>
 
-  </div>
+  </footer>
 
-</section>
+
+  <script src="js/script.js"></script>
+
+</body>
+</html>

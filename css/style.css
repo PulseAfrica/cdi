@@ -640,7 +640,7 @@ img {
 
 
 /* =========================================
-   11. FOUNDER
+   11. FOUNDER — CIANNEY PROFILE
 ========================================= */
 
 .founder {
@@ -656,47 +656,66 @@ img {
   gap: 70px;
 }
 
+/* Conteneur de la photographie */
+
 .founder-visual {
-  min-height: 350px;
+  width: 100%;
+  max-width: 430px;
+  margin: auto;
+  min-height: auto;
+  display: block;
+  overflow: hidden;
   border: 1px solid #35445a;
-  border-radius: 20px;
-  background:
-    radial-gradient(
-      circle at center,
-      rgba(67, 143, 255, 0.24),
-      transparent 65%
-    ),
-    #171e29;
-  display: grid;
-  place-items: center;
+  border-radius: 22px;
+  background: #171e29;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
 }
 
-.founder-placeholder {
+.founder-photo-frame {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+}
+
+.founder-photo {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  object-position: center 42%;
+  transition: transform 0.5s ease;
+}
+
+.founder-photo-frame:hover .founder-photo {
+  transform: scale(1.04);
+}
+
+/* Légende */
+
+.photo-caption {
   display: flex;
-  flex-direction: column;
   align-items: center;
-  gap: 10px;
+  justify-content: center;
+  gap: 9px;
+  padding: 17px 10px;
+  background: #171e29;
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-align: center;
 }
 
-.founder-placeholder span {
-  width: 115px;
-  height: 115px;
-  display: grid;
-  place-items: center;
+.photo-status {
+  width: 8px;
+  height: 8px;
+  flex-shrink: 0;
   border-radius: 50%;
   background: var(--blue);
-  color: white;
-  font-family: "Space Grotesk", sans-serif;
-  font-size: 55px;
-  font-weight: 700;
-  box-shadow: 0 0 50px rgba(67, 143, 255, 0.25);
+  box-shadow: 0 0 10px rgba(67, 143, 255, 0.6);
 }
 
-.founder-placeholder small {
-  color: var(--muted);
-  font-size: 9px;
-  letter-spacing: 2px;
-}
+/* Texte du fondateur */
 
 .founder-content h2 {
   font-size: clamp(30px, 4vw, 43px);
@@ -986,7 +1005,11 @@ img {
   }
 
   .founder-visual {
-    min-height: 280px;
+    max-width: 340px;
+  }
+
+  .photo-caption {
+    font-size: 9px;
   }
 
   .footer-content {

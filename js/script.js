@@ -7,118 +7,133 @@
 
 document.addEventListener("DOMContentLoaded", () => {
 
-  // ELEMENTS
-  const sidebar = document.getElementById("sidebar");
-  const menuButton = document.getElementById("menuButton");
-  const closeSidebar = document.getElementById("closeSidebar");
-  const overlay = document.getElementById("overlay");
-  const newChat = document.getElementById("newChat");
+  // =========================================
+  // 1. MENU MOBILE
+  // =========================================
 
+  const menuToggle = document.getElementById("menuToggle");
+  const navMenu = document.getElementById("navMenu");
   const navLinks = document.querySelectorAll(".nav-link");
-  const sections = document.querySelectorAll("main section[id]");
 
-  // OPEN MENU
-  function openMenu() {
-    if (!sidebar || !overlay) return;
+  if (menuToggle && navMenu) {
 
-    sidebar.classList.add("open");
-    overlay.classList.add("show");
-
-    document.body.style.overflow = "hidden";
-
-    if (menuButton) {
-      menuButton.setAttribute("aria-expanded", "true");
-      menuButton.setAttribute("aria-label", "Fermer le menu");
+    function closeMenu() {
+      navMenu.classList.remove("open");
+      menuToggle.setAttribute("aria-expanded", "false");
+      menuToggle.setAttribute("aria-label", "Ouvrir le menu");
     }
-  }
 
-  // CLOSE MENU
-  function closeMenu() {
-    if (!sidebar || !overlay) return;
+    menuToggle.setAttribute("aria-expanded", "false");
+    menuToggle.setAttribute("aria-label", "Ouvrir le menu");
 
-    sidebar.classList.remove("open");
-    overlay.classList.remove("show");
+    menuToggle.addEventListener("click", () => {
 
-    document.body.style.overflow = "";
+      const isOpen = navMenu.classList.toggle("open");
 
-    if (menuButton) {
-      menuButton.setAttribute("aria-expanded", "false");
-      menuButton.setAttribute("aria-label", "Ouvrir le menu");
-    }
-  }
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
 
-  // MENU EVENTS
-  if (menuButton) {
-    menuButton.addEventListener("click", () => {
-      const isOpen = sidebar?.classList.contains("open");
+      menuToggle.setAttribute(
+        "aria-label",
+        isOpen ? "Fermer le menu" : "Ouvrir le menu"
+      );
 
-      if (isOpen) {
+    });
+
+    // Fermer le menu après un clic sur un lien
+    navLinks.forEach(link => {
+      link.addEventListener("click", closeMenu);
+    });
+
+    // Fermer avec la touche Échap
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape") {
         closeMenu();
-      } else {
-        openMenu();
       }
     });
-  }
 
-  if (closeSidebar) {
-    closeSidebar.addEventListener("click", closeMenu);
-  }
+    // Fermer en cliquant à l'extérieur
+    document.addEventListener("click", event => {
 
-  if (overlay) {
-    overlay.addEventListener("click", closeMenu);
-  }
+      const clickedInsideMenu = navMenu.contains(event.target);
+      const clickedToggle = menuToggle.contains(event.target);
 
-  // CLOSE MENU WHEN CLICKING A LINK
-  navLinks.forEach(link => {
-    link.addEventListener("click", closeMenu);
-  });
+      if (!clickedInsideMenu && !clickedToggle) {
+        closeMenu();
+      }
 
-  // CLOSE WITH ESCAPE
-  document.addEventListener("keydown", event => {
-    if (event.key === "Escape") {
-      closeMenu();
-    }
-  });
-
-  // NEW VISIT BUTTON
-  if (newChat) {
-    newChat.addEventListener("click", () => {
-      window.scrollTo({
-        top: 0,
-        behavior: "smooth"
-      });
-
-      history.replaceState(null, "", "#home");
-
-      navLinks.forEach(link => {
-        link.classList.remove("active");
-
-        if (link.getAttribute("href") === "#home") {
-          link.classList.add("active");
-        }
-      });
-
-      closeMenu();
     });
+
   }
 
-  // ACTIVE NAVIGATION
-  if ("IntersectionObserver" in window && sections.length) {
 
-    const sectionObserver = new IntersectionObserver(entries => {
+  // =========================================
+  // 2. ANIMATIONS AU DÉFILEMENT
+  // =========================================
+
+  const revealElements = document.querySelectorAll(".reveal");
+
+  if ("IntersectionObserver" in window) {
+
+    const revealObserver = new IntersectionObserver((entries, observer) => {
 
       entries.forEach(entry => {
 
         if (entry.isIntersecting) {
 
-          const currentId = entry.target.id;
+          entry.target.classList.add("visible");
+
+          observer.unobserve(entry.target);
+
+        }
+
+      });
+
+    }, {
+      threshold: 0.12
+    });
+
+    revealElements.forEach(element => {
+      revealObserver.observe(element);
+    });
+
+  } else {
+
+    // Solution de secours pour les anciens navigateurs
+    revealElements.forEach(element => {
+      element.classList.add("visible");
+    });
+
+  }
+
+
+  // =========================================
+  // 3. NAVIGATION ACTIVE
+  // =========================================
+
+  const sections = document.querySelectorAll("section[id]");
+
+  if ("IntersectionObserver" in window && sections.length > 0) {
+
+    const sectionObserver = new IntersectionObserver((entries) => {
+
+      entries.forEach(entry => {
+
+        if (entry.isIntersecting) {
+
+          const currentId = entry.target.getAttribute("id");
 
           navLinks.forEach(link => {
 
-            link.classList.remove("active");
+            const linkTarget = link.getAttribute("href");
 
-            if (link.getAttribute("href") === `#${currentId}`) {
+            if (linkTarget === `#${currentId}`) {
+
               link.classList.add("active");
+
+            } else {
+
+              link.classList.remove("active");
+
             }
 
           });
@@ -137,63 +152,35 @@ document.addEventListener("DOMContentLoaded", () => {
 
   }
 
-  // REVEAL ANIMATIONS
-  const revealElements = document.querySelectorAll(
-    ".section-heading, .about-card, .skill-card, .project-card, .service-item"
-  );
 
-  if ("IntersectionObserver" in window) {
+  // =========================================
+  // 4. ANNÉE AUTOMATIQUE DU FOOTER
+  // =========================================
 
-    const revealObserver = new IntersectionObserver(entries => {
+  const currentYear = document.getElementById("currentYear");
 
-      entries.forEach(entry => {
-
-        if (entry.isIntersecting) {
-
-          entry.target.classList.add("revealed");
-
-          revealObserver.unobserve(entry.target);
-
-        }
-
-      });
-
-    }, {
-      threshold: 0.12
-    });
-
-    revealElements.forEach(element => {
-      element.classList.add("reveal");
-      revealObserver.observe(element);
-    });
-
-  } else {
-
-    revealElements.forEach(element => {
-      element.classList.add("revealed");
-    });
-
+  if (currentYear) {
+    currentYear.textContent = new Date().getFullYear();
   }
 
-  // AUTOMATIC FOOTER YEAR
-  const yearElement = document.getElementById("year");
 
-  if (yearElement) {
-    yearElement.textContent = new Date().getFullYear();
-  }
+  // =========================================
+  // 5. FERMER LE MENU SI ON CHANGE DE TAILLE
+  // =========================================
 
-  // RESPONSIVE MENU
   window.addEventListener("resize", () => {
 
-    if (window.innerWidth > 768) {
-      closeMenu();
+    if (window.innerWidth > 768 && navMenu) {
+
+      navMenu.classList.remove("open");
+
+      if (menuToggle) {
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.setAttribute("aria-label", "Ouvrir le menu");
+      }
+
     }
 
   });
-
-  // INITIAL STATE
-  closeMenu();
-
-  console.log("CDI — JavaScript chargé avec succès.");
 
 });

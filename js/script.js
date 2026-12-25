@@ -5,78 +5,107 @@
    Main JavaScript
 ========================================= */
 
-document.addEventListener("DOMContentLoaded", () => {
 
-  // =========================================
-  // 1. MENU MOBILE
-  // =========================================
+/* 1. MENU MOBILE */
 
-  const menuToggle = document.getElementById("menuToggle");
-  const navMenu = document.getElementById("navMenu");
-  const navLinks = document.querySelectorAll(".nav-link");
+const menuToggle = document.getElementById("menu-toggle");
+const navMenu = document.getElementById("nav-menu");
+const navLinks = document.querySelectorAll(".nav-link");
 
-  if (menuToggle && navMenu) {
+if (menuToggle && navMenu) {
 
-    function closeMenu() {
-      navMenu.classList.remove("open");
-      menuToggle.setAttribute("aria-expanded", "false");
-      menuToggle.setAttribute("aria-label", "Ouvrir le menu");
-    }
+  menuToggle.addEventListener("click", () => {
 
-    menuToggle.setAttribute("aria-expanded", "false");
-    menuToggle.setAttribute("aria-label", "Ouvrir le menu");
+    const isOpen = navMenu.classList.toggle("open");
 
-    menuToggle.addEventListener("click", () => {
+    menuToggle.setAttribute("aria-expanded", isOpen);
 
-      const isOpen = navMenu.classList.toggle("open");
+    menuToggle.setAttribute(
+      "aria-label",
+      isOpen ? "Fermer le menu" : "Ouvrir le menu"
+    );
 
-      menuToggle.setAttribute("aria-expanded", String(isOpen));
+  });
 
-      menuToggle.setAttribute(
-        "aria-label",
-        isOpen ? "Fermer le menu" : "Ouvrir le menu"
-      );
-
-    });
-
-    // Fermer le menu après un clic sur un lien
-    navLinks.forEach(link => {
-      link.addEventListener("click", closeMenu);
-    });
-
-    // Fermer avec la touche Échap
-    document.addEventListener("keydown", event => {
-      if (event.key === "Escape") {
-        closeMenu();
-      }
-    });
-
-    // Fermer en cliquant à l'extérieur
-    document.addEventListener("click", event => {
-
-      const clickedInsideMenu = navMenu.contains(event.target);
-      const clickedToggle = menuToggle.contains(event.target);
-
-      if (!clickedInsideMenu && !clickedToggle) {
-        closeMenu();
-      }
-
-    });
-
-  }
+}
 
 
-  // =========================================
-  // 2. ANIMATIONS AU DÉFILEMENT
-  // =========================================
+/* 2. FERMER LE MENU APRÈS UN CLIC */
 
-  const revealElements = document.querySelectorAll(".reveal");
+navLinks.forEach((link) => {
 
-  if ("IntersectionObserver" in window) {
+  link.addEventListener("click", () => {
 
-    const revealObserver = new IntersectionObserver((entries, observer) => {
+    navMenu?.classList.remove("open");
 
-      entries.forEach(entry => {
+    menuToggle?.setAttribute("aria-expanded", "false");
+
+    menuToggle?.setAttribute(
+      "aria-label",
+      "Ouvrir le menu"
+    );
+
+  });
+
+});
+
+
+/* 3. MODE CLAIR ET SOMBRE */
+
+const themeToggle = document.getElementById("theme-toggle");
+
+const savedTheme = localStorage.getItem("cdi-theme");
+
+if (savedTheme === "light") {
+  document.body.classList.add("light-theme");
+}
+
+function updateThemeButton() {
+
+  if (!themeToggle) return;
+
+  const isLight = document.body.classList.contains("light-theme");
+
+  themeToggle.textContent = isLight ? "☀" : "☾";
+
+  themeToggle.setAttribute(
+    "aria-label",
+    isLight ? "Activer le mode sombre" : "Activer le mode clair"
+  );
+
+}
+
+updateThemeButton();
+
+if (themeToggle) {
+
+  themeToggle.addEventListener("click", () => {
+
+    document.body.classList.toggle("light-theme");
+
+    const newTheme = document.body.classList.contains("light-theme")
+      ? "light"
+      : "dark";
+
+    localStorage.setItem("cdi-theme", newTheme);
+
+    updateThemeButton();
+
+  });
+
+}
+
+
+/* 4. ANIMATIONS DES SECTIONS */
+
+const revealElements = document.querySelectorAll(".reveal");
+
+if ("IntersectionObserver" in window) {
+
+  const revealObserver = new IntersectionObserver(
+    (entries, observer) => {
+
+      entries.forEach((entry) => {
 
         if (entry.isIntersecting) {
 
@@ -88,53 +117,46 @@ document.addEventListener("DOMContentLoaded", () => {
 
       });
 
-    }, {
+    },
+    {
       threshold: 0.12
-    });
+    }
+  );
 
-    revealElements.forEach(element => {
-      revealObserver.observe(element);
-    });
+  revealElements.forEach((element) => {
+    revealObserver.observe(element);
+  });
 
-  } else {
+} else {
 
-    // Solution de secours pour les anciens navigateurs
-    revealElements.forEach(element => {
-      element.classList.add("visible");
-    });
+  revealElements.forEach((element) => {
+    element.classList.add("visible");
+  });
 
-  }
+}
 
 
-  // =========================================
-  // 3. NAVIGATION ACTIVE
-  // =========================================
+/* 5. NAVIGATION ACTIVE */
 
-  const sections = document.querySelectorAll("section[id]");
+const sections = document.querySelectorAll("main section[id]");
 
-  if ("IntersectionObserver" in window && sections.length > 0) {
+if ("IntersectionObserver" in window) {
 
-    const sectionObserver = new IntersectionObserver((entries) => {
+  const sectionObserver = new IntersectionObserver(
+    (entries) => {
 
-      entries.forEach(entry => {
+      entries.forEach((entry) => {
 
         if (entry.isIntersecting) {
 
-          const currentId = entry.target.getAttribute("id");
+          const currentId = entry.target.id;
 
-          navLinks.forEach(link => {
+          navLinks.forEach((link) => {
 
-            const linkTarget = link.getAttribute("href");
+            const isActive =
+              link.getAttribute("href") === `#${currentId}`;
 
-            if (linkTarget === `#${currentId}`) {
-
-              link.classList.add("active");
-
-            } else {
-
-              link.classList.remove("active");
-
-            }
+            link.classList.toggle("active", isActive);
 
           });
 
@@ -142,45 +164,71 @@ document.addEventListener("DOMContentLoaded", () => {
 
       });
 
-    }, {
-      rootMargin: "-30% 0px -60% 0px"
-    });
+    },
+    {
+      rootMargin: "-25% 0px -60% 0px"
+    }
+  );
 
-    sections.forEach(section => {
-      sectionObserver.observe(section);
-    });
+  sections.forEach((section) => {
+    sectionObserver.observe(section);
+  });
 
-  }
-
-
-  // =========================================
-  // 4. ANNÉE AUTOMATIQUE DU FOOTER
-  // =========================================
-
-  const currentYear = document.getElementById("currentYear");
-
-  if (currentYear) {
-    currentYear.textContent = new Date().getFullYear();
-  }
+}
 
 
-  // =========================================
-  // 5. FERMER LE MENU SI ON CHANGE DE TAILLE
-  // =========================================
+/* 6. ANNÉE AUTOMATIQUE */
 
-  window.addEventListener("resize", () => {
+const currentYear = document.getElementById("current-year");
 
-    if (window.innerWidth > 768 && navMenu) {
+if (currentYear) {
 
-      navMenu.classList.remove("open");
+  currentYear.textContent = new Date().getFullYear();
 
-      if (menuToggle) {
-        menuToggle.setAttribute("aria-expanded", "false");
-        menuToggle.setAttribute("aria-label", "Ouvrir le menu");
-      }
+}
+
+
+/* 7. FORMULAIRE DE CONTACT */
+
+const contactForm = document.getElementById("contact-form");
+
+if (contactForm) {
+
+  contactForm.addEventListener("submit", (event) => {
+
+    event.preventDefault();
+
+    const name = document.getElementById("name").value.trim();
+
+    const email = document.getElementById("email").value.trim();
+
+    const subject = document.getElementById("subject").value.trim();
+
+    const message = document.getElementById("message").value.trim();
+
+    if (!name || !email || !subject || !message) {
+
+      alert("Veuillez remplir tous les champs.");
+
+      return;
 
     }
 
+    const emailAddress = "cianney.dev@gmail.com";
+
+    const mailSubject = encodeURIComponent(subject);
+
+    const mailBody = encodeURIComponent(
+      `Nom : ${name}\n` +
+      `E-mail : ${email}\n\n` +
+      `Message :\n${message}`
+    );
+
+    const mailtoLink =
+      `mailto:${emailAddress}?subject=${mailSubject}&body=${mailBody}`;
+
+    window.location.href = mailtoLink;
+
   });
 
-});
+}
